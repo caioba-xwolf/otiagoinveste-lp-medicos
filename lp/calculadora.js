@@ -59,7 +59,7 @@
     var email = fields.email.el.value.trim();
     var cur = window.LPSim && window.LPSim.current ? window.LPSim.current() : null;
     if (!cur) return;
-    var goalTxt = ($("goal-out") && $("goal-out").textContent) || "";
+    var goalTxt = cur.goalText || "";
 
     // 1) PDF (não depende do envio do lead)
     try {

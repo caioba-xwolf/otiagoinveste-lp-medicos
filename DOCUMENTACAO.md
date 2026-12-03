@@ -48,7 +48,9 @@ nova-lp/
 
 **Home sem simulador (04/12):** a seção do simulador na home virou um CTA **"Simular meu objetivo"** (`data-cta="simular_objetivo"`) que leva para `/calculadora/`. O item "Simulador" do menu também aponta para a calculadora.
 
-**Cache:** a versão dos arquivos passou para `?v=20261205`.
+**Calculadora sem o quadro "Seu objetivo" (04/12):** o texto do objetivo saiu da tela, mas continua no PDF (via `LPSim.current().goalText`). Na tela, a meta aparece como linha tracejada no gráfico.
+
+**Cache:** a versão dos arquivos passou para `?v=20261206`.
 
 ---
 

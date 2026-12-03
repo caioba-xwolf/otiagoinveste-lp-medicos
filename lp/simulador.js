@@ -187,26 +187,24 @@
       if (!goal) return null;
       return goal.tipo === "renda" ? patrimonioParaRenda(goal.valor, last.iMensal) : goal.valor;
     }
-    function renderGoal() {
-      var out = document.getElementById("goal-out");
-      if (!out) return;
-      var rendaFim = last.vf * last.iMensal;
-      var rf = document.getElementById("goal-renda");
-      if (rf) rf.textContent = money(rendaFim);
-      if (!goal) {
-        var pc = document.querySelector('.goal-chip[data-tipo="custom"][aria-pressed="true"]');
-        out.textContent = pc ? "Digite o valor do seu objetivo para ver em quanto tempo ele pode ser alcançado." : "";
-        return;
-      }
+    // Texto do objetivo (usado no PDF da calculadora e, se existir, no quadro #goal-out)
+    function goalText() {
+      if (!goal) return "";
       var alvo = goalTarget();
       var m = monthsToTarget(state.P, state.aporte, last.iMensal, alvo, 600);
       var txt = goal.tipo === "renda"
         ? "Para gerar " + money(goal.valor) + " por mês sem consumir o principal, seria preciso ter cerca de " + money(alvo) + " investidos. "
         : "";
-      txt += m === null
+      return txt + (m === null
         ? "Com esses valores, o objetivo levaria mais de 50 anos. Que tal ajustar o aporte mensal?"
-        : "Com " + money(state.P) + " iniciais e " + money(state.aporte) + " por mês, " + fmtPrazo(m) + " (projeção).";
-      out.textContent = txt;
+        : "Com " + money(state.P) + " iniciais e " + money(state.aporte) + " por mês, " + fmtPrazo(m) + " (projeção).");
+    }
+    function renderGoal() {
+      var out = document.getElementById("goal-out");
+      if (!out) return;
+      var rf = document.getElementById("goal-renda");
+      if (rf) rf.textContent = money(last.vf * last.iMensal);
+      out.textContent = goalText();
     }
 
     // Comparação: destaca a curva "Sem método" ou "Com o Método M.A.P.A."
@@ -382,7 +380,8 @@
       if (!ready) start();
       if (!last) last = simulate(state);
       return { state: JSON.parse(JSON.stringify(state)), sim: last, goal: goal, alvo: goalTarget(),
-               mesesMeta: goal ? monthsToTarget(state.P, state.aporte, last.iMensal, goalTarget(), 600) : null };
+               mesesMeta: goal ? monthsToTarget(state.P, state.aporte, last.iMensal, goalTarget(), 600) : null,
+               goalText: goalText() };
     };
 
     function start() {
