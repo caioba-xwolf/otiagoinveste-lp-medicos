@@ -46,7 +46,9 @@ nova-lp/
 
 **Meta personalizada:** o botão "Personalizar" deixa a pessoa escolher entre **valor acumulado** e **rendimento mensal** e digitar o valor. A meta vale para o texto, a linha no gráfico e o PDF. Evento: `simulator_goal_custom`.
 
-**Cache:** a versão dos arquivos passou para `?v=20261204`.
+**Home sem simulador (04/12):** a seção do simulador na home virou um CTA **"Simular meu objetivo"** (`data-cta="simular_objetivo"`) que leva para `/calculadora/`. O item "Simulador" do menu também aponta para a calculadora.
+
+**Cache:** a versão dos arquivos passou para `?v=20261205`.
 
 ---
 

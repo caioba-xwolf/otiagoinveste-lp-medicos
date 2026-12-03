@@ -22,9 +22,9 @@
   <link rel="preload" href="lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="lp/img/tiago-lopes-escritorio.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 960px)" />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link rel="stylesheet" href="lp/styles.css?v=20261204" />
+  <link rel="stylesheet" href="lp/styles.css?v=20261205" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="lp/tracking.js?v=20261204" defer></script>
+  <script src="lp/tracking.js?v=20261205" defer></script>
 
   <script type="application/ld+json">
   {
@@ -79,11 +79,10 @@
         </span>
       </a>
       <nav class="nav" aria-label="Seções da página">
-        <a href="#simulador">Simulador</a>
         <a href="#historias">Histórias</a>
         <a href="#metodo">Método</a>
         <a href="#tiago">Quem sou eu</a>
-        <a href="calculadora/">Calculadora</a>
+        <a href="calculadora/">Simulador</a>
       </nav>
       <a class="btn btn-sm" href="#agendar" data-cta="header">Agendar Café Digital</a>
     </div>
@@ -165,126 +164,25 @@
       </div>
     </section>
 
-    <!-- 4. SIMULADOR ================================================ -->
+    <!-- 4. CTA PARA A CALCULADORA ================================== -->
     <section class="section bg-white" id="simulador" aria-labelledby="s-sim-title">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Simulador de investimentos</p>
-          <h2 class="h-section" id="s-sim-title">Quanto seus investimentos podem render até o seu objetivo?</h2>
-          <p class="lead">Escolha um objetivo e veja em quanto tempo ele pode ser alcançado e quanto o seu patrimônio pode render por mês.</p>
-          <p class="sim-lead-note">A simulação é ilustrativa e não representa promessa de rentabilidade.</p>
-        </div>
-
-        <div class="sim reveal" id="sim">
-          <form class="sim-controls" id="sim-form" novalidate onsubmit="return false">
-            <fieldset class="sim-field goal-field">
-              <legend>Seu objetivo</legend>
-              <div class="goal-chips" role="group" aria-label="Escolha um objetivo">
-                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="100000" data-rotulo="Primeiros R$ 100 mil" aria-pressed="false">Primeiros R$ 100 mil</button>
-                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="1000000" data-rotulo="R$ 1 milhão" aria-pressed="true">R$ 1 milhão</button>
-                <button type="button" class="goal-chip" data-tipo="renda" data-valor="5000" data-rotulo="Renda de R$ 5 mil/mês" aria-pressed="false">Renda de R$ 5 mil/mês</button>
-                <button type="button" class="goal-chip" data-tipo="custom" data-rotulo="Personalizado" aria-pressed="false" aria-controls="goal-custom">Personalizar</button>
-              </div>
-              <div class="goal-custom" id="goal-custom" hidden>
-                <div class="goal-tipos" role="group" aria-label="Tipo de objetivo">
-                  <button type="button" class="goal-tipo" data-tipo="patrimonio" aria-pressed="true">Valor acumulado</button>
-                  <button type="button" class="goal-tipo" data-tipo="renda" aria-pressed="false">Rendimento mensal</button>
-                </div>
-                <label for="goal-valor" id="goal-valor-label">Patrimônio desejado</label>
-                <div class="sim-input-row">
-                  <span class="prefix">R$</span>
-                  <input id="goal-valor" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 500.000" />
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-p">Patrimônio inicial investido</label><output id="sim-p-out" for="sim-p">R$ 100.000</output></div>
-              <div class="sim-input-row">
-                <span class="prefix">R$</span>
-                <input id="sim-p" type="text" inputmode="numeric" autocomplete="off" value="100.000" data-min="0" data-max="20000000" aria-describedby="sim-p-help" />
-              </div>
-              <input class="sim-range" type="range" id="sim-p-range" min="0" max="2000000" step="10000" value="100000" aria-label="Ajustar patrimônio inicial" />
-              <p class="sim-help" id="sim-p-help">De R$ 0 a R$ 20 milhões.</p>
-            </div>
-
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-a">Aporte mensal</label><output id="sim-a-out" for="sim-a">R$ 3.000</output></div>
-              <div class="sim-input-row">
-                <span class="prefix">R$</span>
-                <input id="sim-a" type="text" inputmode="numeric" autocomplete="off" value="3.000" data-min="0" data-max="1000000" aria-describedby="sim-a-help" />
-              </div>
-              <input class="sim-range" type="range" id="sim-a-range" min="0" max="50000" step="500" value="3000" aria-label="Ajustar aporte mensal" />
-              <p class="sim-help" id="sim-a-help">De R$ 0 a R$ 1 milhão por mês.</p>
-            </div>
-
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-n">Prazo</label><output id="sim-n-out" for="sim-n">20 anos</output></div>
-              <input class="sim-range" type="range" id="sim-n" min="1" max="40" step="1" value="20" />
-            </div>
-
-
-            <div class="sim-field sim-infl">
-              <div class="sim-label-row"><label for="sim-infl">Inflação considerada</label></div>
-              <div class="sim-input-row small">
-                <input id="sim-infl" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4" aria-describedby="sim-infl-help" />
-                <span class="suffix">% ao ano</span>
-              </div>
-              <p class="sim-help" id="sim-infl-help">Mostra quanto o dinheiro parado perde de poder de compra.</p>
-            </div>
-          </form>
-
-          <div class="sim-results">
-            <div class="goal-box" aria-live="polite">
-              <p class="goal-k">Seu objetivo</p>
-              <p class="goal-out" id="goal-out"></p>
-              <p class="goal-renda">Rendimento mensal projetado ao final do prazo: <b id="goal-renda">—</b> <small>sem consumir o patrimônio</small></p>
-            </div>
-            <div class="sim-stats" aria-live="polite" id="sim-stats">
-              <div class="stat"><span>Patrimônio inicial</span><b id="st-p">—</b></div>
-              <div class="stat"><span>Total de aportes</span><b id="st-a">—</b></div>
-              <div class="stat stat-main"><span>Valor final projetado</span><b id="st-vf">—</b></div>
-              <div class="stat stat-gain"><span>Rendimentos projetados</span><b id="st-g">—</b></div>
-            </div>
-            <p class="sim-capital">Capital aportado (inicial + aportes): <b id="st-cap">—</b></p>
-
-            <div class="sim-compare">
-              <p class="cmp-title">Compare os caminhos, com a mesma taxa de 10% ao ano:</p>
-              <div class="cmp-row" role="group" aria-label="Destacar cenário no gráfico">
-                <button type="button" class="cmp cmp-sem" data-line="b" aria-pressed="false">
-                  <span class="cmp-k">Sem método</span>
-                  <b id="cmp-sem">—</b>
-                  <small>Só o valor inicial investido, sem novos aportes.</small>
-                </button>
-                <button type="button" class="cmp cmp-com" data-line="c" aria-pressed="true">
-                  <span class="cmp-k">Com o Método M.A.P.A.</span>
-                  <b id="cmp-com">—</b>
-                  <small>Valor inicial + aporte com regra todo mês, reinvestindo os rendimentos.</small>
-                </button>
-              </div>
-              <p class="cmp-diff">Diferença projetada: <b id="cmp-diff">—</b></p>
-            </div>
-
-            <div class="sim-chart-wrap">
-              <div class="sim-legend" aria-hidden="true">
-                <span><i class="lg-c"></i>Com o Método M.A.P.A.</span>
-                <span><i class="lg-b"></i>Sem método</span>
-                <span><i class="lg-a"></i>Dinheiro parado (poder de compra)</span>
-              </div>
-              <div class="sim-chart" id="sim-chart" role="img" aria-label="Gráfico da evolução projetada do patrimônio" data-focus="c"></div>
-              <div class="sim-tip" id="sim-tip" hidden></div>
-            </div>
-            <p class="sim-disclaimer">Projeção matemática com taxa constante, sem considerar impostos, taxas ou oscilações de mercado. Os dois cenários usam a mesma taxa: a diferença vem dos aportes e do reinvestimento. Não é promessa de rentabilidade — resultados reais podem ser diferentes e investimentos envolvem riscos.</p>
-          </div>
-        </div>
-
-        <div class="sim-note reveal">
-          <img src="lp/img/tiago-lopes-retrato.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
+        <div class="sim-cta reveal">
           <div>
-            <p>“Essa é uma simulação matemática. Na vida real, precisamos considerar seus objetivos, prazos, riscos e necessidades. <strong>É justamente sobre isso que quero conversar com você no nosso Café Digital.</strong>”</p>
-            <p class="sim-note-sign">— Tiago Lopes</p>
+            <p class="eyebrow">Calculadora gratuita</p>
+            <h2 class="h-section" id="s-sim-title">Quanto falta para o <span class="gold">seu objetivo?</span></h2>
+            <p class="lead">Os primeiros R$ 100 mil, o primeiro milhão ou uma renda mensal: escolha o seu objetivo, informe quanto já tem e quanto pode investir por mês, e veja em quanto tempo ele pode ser alcançado. No final, baixe a simulação em PDF.</p>
+            <ul class="sim-cta-goals" aria-label="Exemplos de objetivos">
+              <li>Primeiros R$ 100 mil</li>
+              <li>R$ 1 milhão</li>
+              <li>Renda de R$ 5 mil/mês</li>
+              <li>Ou o valor que você quiser</li>
+            </ul>
           </div>
-          <a class="btn" href="#agendar" data-cta="simulador">Vamos desenhar meu plano com o Tiago <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="sim-cta-action">
+            <a class="btn" href="calculadora/" data-cta="simular_objetivo">Simular meu objetivo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="micro">Simulação ilustrativa, sem promessa de rentabilidade.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -702,7 +600,7 @@
     <a class="btn" href="#agendar" data-cta="sticky_mobile" tabindex="-1">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="lp/app.js?v=20261204" defer></script>
-  <script src="lp/simulador.js?v=20261204" defer></script>
+  <script src="lp/app.js?v=20261205" defer></script>
+  <script src="lp/simulador.js?v=20261205" defer></script>
 </body>
 </html>
