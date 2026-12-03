@@ -20,9 +20,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101D30'/%3E%3Cpath d='M18 20h28v7H35v25h-7V27H18z' fill='%23B69B69'/%3E%3C/svg%3E" />
 
   <link rel="preload" href="../lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../lp/styles.css?v=20261203" />
+  <link rel="stylesheet" href="../lp/styles.css?v=20261204" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="../lp/tracking.js?v=20261203" defer></script>
+  <script src="../lp/tracking.js?v=20261204" defer></script>
 </head>
 <body>
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1028082333350113&amp;ev=PageView&amp;noscript=1" /></noscript>
@@ -95,6 +95,18 @@
                 <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="100000" data-rotulo="Primeiros R$ 100 mil" aria-pressed="false">Primeiros R$ 100 mil</button>
                 <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="1000000" data-rotulo="R$ 1 milhão" aria-pressed="true">R$ 1 milhão</button>
                 <button type="button" class="goal-chip" data-tipo="renda" data-valor="5000" data-rotulo="Renda de R$ 5 mil/mês" aria-pressed="false">Renda de R$ 5 mil/mês</button>
+                <button type="button" class="goal-chip" data-tipo="custom" data-rotulo="Personalizado" aria-pressed="false" aria-controls="goal-custom">Personalizar</button>
+              </div>
+              <div class="goal-custom" id="goal-custom" hidden>
+                <div class="goal-tipos" role="group" aria-label="Tipo de objetivo">
+                  <button type="button" class="goal-tipo" data-tipo="patrimonio" aria-pressed="true">Valor acumulado</button>
+                  <button type="button" class="goal-tipo" data-tipo="renda" aria-pressed="false">Rendimento mensal</button>
+                </div>
+                <label for="goal-valor" id="goal-valor-label">Patrimônio desejado</label>
+                <div class="sim-input-row">
+                  <span class="prefix">R$</span>
+                  <input id="goal-valor" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 500.000" />
+                </div>
               </div>
             </fieldset>
 
@@ -261,8 +273,8 @@
     </div>
   </footer>
 
-  <script src="../lp/app.js?v=20261203" defer></script>
-  <script src="../lp/simulador.js?v=20261203" defer></script>
-  <script src="../lp/calculadora.js?v=20261203" defer></script>
+  <script src="../lp/app.js?v=20261204" defer></script>
+  <script src="../lp/simulador.js?v=20261204" defer></script>
+  <script src="../lp/calculadora.js?v=20261204" defer></script>
 </body>
 </html>

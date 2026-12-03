@@ -44,7 +44,9 @@ nova-lp/
   - **A validar:** se o PHP exigir telefone, esses contatos não chegam por e-mail. Nesse caso, ajuste o PHP para aceitar telefone vazio quando `origem = calculadora`.
 - Evento `calculator_download` (Meta: evento personalizado `CalculadoraDownload`). **Não é Lead**: o Lead continua só no `/obrigado/`.
 
-**Cache:** a versão dos arquivos passou para `?v=20261203`.
+**Meta personalizada:** o botão "Personalizar" deixa a pessoa escolher entre **valor acumulado** e **rendimento mensal** e digitar o valor. A meta vale para o texto, a linha no gráfico e o PDF. Evento: `simulator_goal_custom`.
+
+**Cache:** a versão dos arquivos passou para `?v=20261204`.
 
 ---
 

@@ -22,9 +22,9 @@
   <link rel="preload" href="lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="lp/img/tiago-lopes-escritorio.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 960px)" />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link rel="stylesheet" href="lp/styles.css?v=20261203" />
+  <link rel="stylesheet" href="lp/styles.css?v=20261204" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="lp/tracking.js?v=20261203" defer></script>
+  <script src="lp/tracking.js?v=20261204" defer></script>
 
   <script type="application/ld+json">
   {
@@ -183,6 +183,18 @@
                 <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="100000" data-rotulo="Primeiros R$ 100 mil" aria-pressed="false">Primeiros R$ 100 mil</button>
                 <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="1000000" data-rotulo="R$ 1 milhão" aria-pressed="true">R$ 1 milhão</button>
                 <button type="button" class="goal-chip" data-tipo="renda" data-valor="5000" data-rotulo="Renda de R$ 5 mil/mês" aria-pressed="false">Renda de R$ 5 mil/mês</button>
+                <button type="button" class="goal-chip" data-tipo="custom" data-rotulo="Personalizado" aria-pressed="false" aria-controls="goal-custom">Personalizar</button>
+              </div>
+              <div class="goal-custom" id="goal-custom" hidden>
+                <div class="goal-tipos" role="group" aria-label="Tipo de objetivo">
+                  <button type="button" class="goal-tipo" data-tipo="patrimonio" aria-pressed="true">Valor acumulado</button>
+                  <button type="button" class="goal-tipo" data-tipo="renda" aria-pressed="false">Rendimento mensal</button>
+                </div>
+                <label for="goal-valor" id="goal-valor-label">Patrimônio desejado</label>
+                <div class="sim-input-row">
+                  <span class="prefix">R$</span>
+                  <input id="goal-valor" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 500.000" />
+                </div>
               </div>
             </fieldset>
 
@@ -690,7 +702,7 @@
     <a class="btn" href="#agendar" data-cta="sticky_mobile" tabindex="-1">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="lp/app.js?v=20261203" defer></script>
-  <script src="lp/simulador.js?v=20261203" defer></script>
+  <script src="lp/app.js?v=20261204" defer></script>
+  <script src="lp/simulador.js?v=20261204" defer></script>
 </body>
 </html>

@@ -127,20 +127,54 @@
       inR.addEventListener("blur", function () { inR.value = String(+(state.taxa * 100).toFixed(2)); });
     }
 
-    // Objetivo (opcional): metas pré-definidas
+    // Objetivo (opcional): metas pré-definidas ou personalizadas (patrimônio ou renda mensal)
+    var custom = $("goal-custom"), customVal = $("goal-valor");
+    var customTipos = document.querySelectorAll(".goal-tipo");
+    var customTipo = "patrimonio";
+    function customGoal() {
+      var v = customVal ? digits(customVal.value) : 0;
+      if (!v) return null;
+      return { tipo: customTipo, valor: v,
+               rotulo: customTipo === "renda" ? "Renda de " + money(v) + "/mês" : "Patrimônio de " + money(v) };
+    }
+    function chipGoal(btn) {
+      if (!btn) return null;
+      if (btn.getAttribute("data-tipo") === "custom") return customGoal();
+      return { tipo: btn.getAttribute("data-tipo"), valor: +btn.getAttribute("data-valor"), rotulo: btn.getAttribute("data-rotulo") || btn.textContent.trim() };
+    }
     function setGoal(btn) {
       goalChips.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      goal = btn ? { tipo: btn.getAttribute("data-tipo"), valor: +btn.getAttribute("data-valor"), rotulo: btn.getAttribute("data-rotulo") || btn.textContent.trim() } : null;
+      var isCustom = !!btn && btn.getAttribute("data-tipo") === "custom";
+      if (custom) custom.hidden = !isCustom;
+      goal = chipGoal(btn);
       schedule();
     }
     goalChips.forEach(function (b) {
       b.addEventListener("click", function () {
         setGoal(b);
+        if (b.getAttribute("data-tipo") === "custom" && customVal) customVal.focus();
         track("simulator_goal", { goal: b.getAttribute("data-rotulo") || b.textContent.trim() });
       });
     });
-    var pre = document.querySelector('.goal-chip[aria-pressed="true"]');
-    if (pre) goal = { tipo: pre.getAttribute("data-tipo"), valor: +pre.getAttribute("data-valor"), rotulo: pre.getAttribute("data-rotulo") || pre.textContent.trim() };
+    customTipos.forEach(function (b) {
+      b.addEventListener("click", function () {
+        customTipo = b.getAttribute("data-tipo");
+        customTipos.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        if (customVal) customVal.placeholder = customTipo === "renda" ? "Ex.: 8.000" : "Ex.: 500.000";
+        var lbl = $("goal-valor-label");
+        if (lbl) lbl.textContent = customTipo === "renda" ? "Renda mensal desejada" : "Patrimônio desejado";
+        goal = customGoal(); schedule();
+      });
+    });
+    if (customVal) {
+      customVal.addEventListener("input", function () {
+        var v = Math.min(digits(customVal.value), 1e9);
+        customVal.value = v ? num.format(v) : "";
+        goal = customGoal(); schedule();
+      });
+      customVal.addEventListener("change", function () { track("simulator_goal_custom", { tipo: customTipo }); });
+    }
+    goal = chipGoal(document.querySelector('.goal-chip[aria-pressed="true"]'));
 
     function fmtPrazo(m) {
       if (m === 0) return "você já atinge esse objetivo";
@@ -159,7 +193,11 @@
       var rendaFim = last.vf * last.iMensal;
       var rf = document.getElementById("goal-renda");
       if (rf) rf.textContent = money(rendaFim);
-      if (!goal) { out.textContent = ""; return; }
+      if (!goal) {
+        var pc = document.querySelector('.goal-chip[data-tipo="custom"][aria-pressed="true"]');
+        out.textContent = pc ? "Digite o valor do seu objetivo para ver em quanto tempo ele pode ser alcançado." : "";
+        return;
+      }
       var alvo = goalTarget();
       var m = monthsToTarget(state.P, state.aporte, last.iMensal, alvo, 600);
       var txt = goal.tipo === "renda"
