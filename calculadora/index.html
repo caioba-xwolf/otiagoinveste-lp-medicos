@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR" data-root="../" data-origem="calculadora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de investimentos | O Tiago Investe</title>
+  <meta name="description" content="Calculadora gratuita: simule quanto seus investimentos podem render até o seu objetivo — primeiros R$ 100 mil, R$ 1 milhão ou uma renda mensal — e baixe sua simulação em PDF." />
+  <link rel="canonical" href="https://otiagoinveste.com/calculadora/" />
+  <meta name="theme-color" content="#101D30" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://otiagoinveste.com/calculadora/" />
+  <meta property="og:title" content="Calculadora de investimentos: quanto falta para o seu objetivo?" />
+  <meta property="og:description" content="Simule seus investimentos com o Método M.A.P.A. e baixe a simulação em PDF. Gratuito." />
+  <meta property="og:image" content="https://otiagoinveste.com/lp/img/tiago-lopes-escritorio.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101D30'/%3E%3Cpath d='M18 20h28v7H35v25h-7V27H18z' fill='%23B69B69'/%3E%3C/svg%3E" />
+
+  <link rel="preload" href="../lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../lp/styles.css?v=20261203" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../lp/tracking.js?v=20261203" defer></script>
+</head>
+<body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1028082333350113&amp;ev=PageView&amp;noscript=1" /></noscript>
+
+  <!-- Sprite de ícones -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.8-4"/><path d="M4 3v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.8 4"/><path d="M20 21v-4.5h-4.5"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 6C6.5 7.2 4.5 9.8 4.5 13.2V18h6v-6H7.6c.2-1.9 1.3-3.4 3-4.2zM19.5 6c-3 1.2-5 3.8-5 7.2V18h6v-6h-2.9c.2-1.9 1.3-3.4 3-4.2z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.46-5.33a2.78 2.78 0 0 0-1.95-1.97C18.88 4.25 12 4.25 12 4.25s-6.88 0-8.59.45A2.78 2.78 0 0 0 1.46 6.67C1 8.4 1 12 1 12s0 3.6.46 5.33a2.78 2.78 0 0 0 1.95 1.97c1.71.45 8.59.45 8.59.45s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97C23 15.6 23 12 23 12zM9.75 15.27V8.73L15.45 12z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">TL</span>
+        <span class="brand-text">
+          <span class="brand-name">O Tiago Investe</span>
+          <span class="brand-sub">Método M.A.P.A.</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegação">
+        <a href="#simulador">Simulador</a>
+        <a href="#baixar">Baixar simulação</a>
+        <a href="../#historias">Histórias</a>
+        <a href="../#metodo">Método</a>
+      </nav>
+      <a class="btn btn-sm" href="../#agendar" data-cta="header_calculadora">Agendar Café Digital</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="calc-hero" id="inicio" aria-labelledby="c-title">
+      <div class="container">
+        <p class="eyebrow">Calculadora gratuita</p>
+        <h1 id="c-title">Quanto falta para o seu <span class="gold">próximo objetivo?</span></h1>
+        <p class="lead">Escolha um objetivo, ajuste os valores e veja em quanto tempo ele pode ser alcançado. No final, baixe a sua simulação em PDF.</p>
+        <p class="sim-lead-note">A simulação é ilustrativa e não representa promessa de rentabilidade.</p>
+      </div>
+    </section>
+
+    <!-- 4. SIMULADOR ================================================ -->
+    <section class="section bg-white" id="simulador" style="padding-top:2.5rem" aria-labelledby="s-sim-title">
+      <div class="container">
+        
+        <div class="sim reveal" id="sim">
+          <form class="sim-controls" id="sim-form" novalidate onsubmit="return false">
+            <fieldset class="sim-field goal-field">
+              <legend>Seu objetivo</legend>
+              <div class="goal-chips" role="group" aria-label="Escolha um objetivo">
+                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="100000" data-rotulo="Primeiros R$ 100 mil" aria-pressed="false">Primeiros R$ 100 mil</button>
+                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="1000000" data-rotulo="R$ 1 milhão" aria-pressed="true">R$ 1 milhão</button>
+                <button type="button" class="goal-chip" data-tipo="renda" data-valor="5000" data-rotulo="Renda de R$ 5 mil/mês" aria-pressed="false">Renda de R$ 5 mil/mês</button>
+              </div>
+            </fieldset>
+
+            <div class="sim-field">
+              <div class="sim-label-row"><label for="sim-p">Patrimônio inicial investido</label><output id="sim-p-out" for="sim-p">R$ 100.000</output></div>
+              <div class="sim-input-row">
+                <span class="prefix">R$</span>
+                <input id="sim-p" type="text" inputmode="numeric" autocomplete="off" value="100.000" data-min="0" data-max="20000000" aria-describedby="sim-p-help" />
+              </div>
+              <input class="sim-range" type="range" id="sim-p-range" min="0" max="2000000" step="10000" value="100000" aria-label="Ajustar patrimônio inicial" />
+              <p class="sim-help" id="sim-p-help">De R$ 0 a R$ 20 milhões.</p>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-label-row"><label for="sim-a">Aporte mensal</label><output id="sim-a-out" for="sim-a">R$ 3.000</output></div>
+              <div class="sim-input-row">
+                <span class="prefix">R$</span>
+                <input id="sim-a" type="text" inputmode="numeric" autocomplete="off" value="3.000" data-min="0" data-max="1000000" aria-describedby="sim-a-help" />
+              </div>
+              <input class="sim-range" type="range" id="sim-a-range" min="0" max="50000" step="500" value="3000" aria-label="Ajustar aporte mensal" />
+              <p class="sim-help" id="sim-a-help">De R$ 0 a R$ 1 milhão por mês.</p>
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-label-row"><label for="sim-n">Prazo</label><output id="sim-n-out" for="sim-n">20 anos</output></div>
+              <input class="sim-range" type="range" id="sim-n" min="1" max="40" step="1" value="20" />
+            </div>
+
+
+            <div class="sim-field sim-infl">
+              <div class="sim-label-row"><label for="sim-infl">Inflação considerada</label></div>
+              <div class="sim-input-row small">
+                <input id="sim-infl" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4" aria-describedby="sim-infl-help" />
+                <span class="suffix">% ao ano</span>
+              </div>
+              <p class="sim-help" id="sim-infl-help">Mostra quanto o dinheiro parado perde de poder de compra.</p>
+            </div>
+          </form>
+
+          <div class="sim-results">
+            <div class="goal-box" aria-live="polite">
+              <p class="goal-k">Seu objetivo</p>
+              <p class="goal-out" id="goal-out"></p>
+              <p class="goal-renda">Rendimento mensal projetado ao final do prazo: <b id="goal-renda">—</b> <small>sem consumir o patrimônio</small></p>
+            </div>
+            <div class="sim-stats" aria-live="polite" id="sim-stats">
+              <div class="stat"><span>Patrimônio inicial</span><b id="st-p">—</b></div>
+              <div class="stat"><span>Total de aportes</span><b id="st-a">—</b></div>
+              <div class="stat stat-main"><span>Valor final projetado</span><b id="st-vf">—</b></div>
+              <div class="stat stat-gain"><span>Rendimentos projetados</span><b id="st-g">—</b></div>
+            </div>
+            <p class="sim-capital">Capital aportado (inicial + aportes): <b id="st-cap">—</b></p>
+
+            <div class="sim-compare">
+              <p class="cmp-title">Compare os caminhos, com a mesma taxa de 10% ao ano:</p>
+              <div class="cmp-row" role="group" aria-label="Destacar cenário no gráfico">
+                <button type="button" class="cmp cmp-sem" data-line="b" aria-pressed="false">
+                  <span class="cmp-k">Sem método</span>
+                  <b id="cmp-sem">—</b>
+                  <small>Só o valor inicial investido, sem novos aportes.</small>
+                </button>
+                <button type="button" class="cmp cmp-com" data-line="c" aria-pressed="true">
+                  <span class="cmp-k">Com o Método M.A.P.A.</span>
+                  <b id="cmp-com">—</b>
+                  <small>Valor inicial + aporte com regra todo mês, reinvestindo os rendimentos.</small>
+                </button>
+              </div>
+              <p class="cmp-diff">Diferença projetada: <b id="cmp-diff">—</b></p>
+            </div>
+
+            <div class="sim-chart-wrap">
+              <div class="sim-legend" aria-hidden="true">
+                <span><i class="lg-c"></i>Com o Método M.A.P.A.</span>
+                <span><i class="lg-b"></i>Sem método</span>
+                <span><i class="lg-a"></i>Dinheiro parado (poder de compra)</span>
+              </div>
+              <div class="sim-chart" id="sim-chart" role="img" aria-label="Gráfico da evolução projetada do patrimônio" data-focus="c"></div>
+              <div class="sim-tip" id="sim-tip" hidden></div>
+            </div>
+            <p class="sim-disclaimer">Projeção matemática com taxa constante, sem considerar impostos, taxas ou oscilações de mercado. Os dois cenários usam a mesma taxa: a diferença vem dos aportes e do reinvestimento. Não é promessa de rentabilidade — resultados reais podem ser diferentes e investimentos envolvem riscos.</p>
+          </div>
+        </div>
+
+        <div class="sim-note reveal">
+          <img src="../lp/img/tiago-lopes-retrato.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
+          <div>
+            <p>“Essa é uma simulação matemática. Na vida real, precisamos considerar seus objetivos, prazos, riscos e necessidades. <strong>É justamente sobre isso que quero conversar com você no nosso Café Digital.</strong>”</p>
+            <p class="sim-note-sign">— Tiago Lopes</p>
+          </div>
+          <a class="btn" href="#baixar" data-cta="simulador_calculadora">Baixar minha simulação <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section bg-off" id="baixar" aria-labelledby="c-dl-title" style="padding-top:3rem">
+      <div class="container">
+        <div class="calc-dl reveal">
+          <div class="calc-dl-intro">
+            <p class="eyebrow">Sua simulação em PDF</p>
+            <h2 id="c-dl-title">Baixe e guarde a sua simulação.</h2>
+            <p>Informe seu nome e e-mail para gerar o PDF com os valores que você escolheu acima: resultado projetado, comparação, objetivo e gráfico.</p>
+            <p class="micro">Você pode voltar ao simulador, mudar os valores e baixar de novo quantas vezes quiser.</p>
+          </div>
+          <div>
+            <form class="form" id="calc-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="c-nome">Nome</label>
+                  <input id="c-nome" name="nome" type="text" autocomplete="given-name" required minlength="2" placeholder="Ex.: Ana" aria-describedby="ce-nome" />
+                  <p class="field-error" id="ce-nome" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="c-sobrenome">Sobrenome</label>
+                  <input id="c-sobrenome" name="sobrenome" type="text" autocomplete="family-name" required minlength="2" placeholder="Ex.: Ribeiro" aria-describedby="ce-sobrenome" />
+                  <p class="field-error" id="ce-sobrenome" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="c-email">E-mail</label>
+                <input id="c-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com" aria-describedby="ce-email" />
+                <p class="field-error" id="ce-email" aria-live="polite"></p>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="c-site">Site</label><input id="c-site" name="site" type="text" tabindex="-1" autocomplete="off" /></div>
+              <button class="btn btn-block" id="c-submit" type="submit" data-cta="calculadora_download"><span class="btn-label">Baixar minha simulação (PDF)</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="privacy">Seus dados são usados para enviar conteúdos e entrar em contato sobre a sua simulação. Veja o <a href="../privacidade/">Aviso de Privacidade</a>.</p>
+            </form>
+            <div class="calc-done" id="calc-done" hidden>
+              <p>Pronto! Sua simulação foi baixada. Quer transformar esses números em um plano real para você?</p>
+              <a class="btn" href="../#agendar" data-cta="calculadora_cafe">Agendar meu Café Digital gratuito <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-mini section bg-navy" aria-labelledby="c-cafe-title" style="text-align:center">
+      <div class="container">
+        <p class="eyebrow">Café Digital</p>
+        <h2 class="h-section" id="c-cafe-title">A calculadora mostra o caminho. <span class="gold">O Café Digital mostra o seu.</span></h2>
+        <p class="lead" style="margin-inline:auto">Uma conversa individual e gratuita comigo para olhar seus investimentos, seus objetivos e desenhar os primeiros passos.</p>
+        <div style="margin-top:28px"><a class="btn" href="../#agendar" data-cta="calculadora_final">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <p><strong style="color:#fff;font-family:var(--font-head)">O Tiago Investe</strong> · Tiago Lopes · Método M.A.P.A. dos Dividendos · © <span id="ano">2026</span></p>
+        <div class="footer-links">
+          <a href="https://www.youtube.com/@otiagoinveste" target="_blank" rel="noopener">YouTube</a>
+          <a href="../">Página inicial</a>
+          <a href="../medicos/">Para médicos</a>
+          <a href="../privacidade/">Aviso de Privacidade</a>
+          <span>Desenvolvido por <a href="https://www.instagram.com/rp.experts/" target="_blank" rel="noopener noreferrer">@RendaPrevisível</a></span>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p>As informações desta página têm caráter informativo e educacional e não constituem oferta, recomendação de investimento ou promessa de resultado. Investimentos envolvem riscos, inclusive de perda do capital investido. Rentabilidade passada não é garantia de rentabilidade futura. O simulador e a carteira apresentados são ilustrativos.</p>
+        <p>O Café Digital é uma conversa inicial gratuita; as condições da consultoria são apresentadas individualmente. Os investimentos permanecem em nome do cliente, que autoriza e executa cada operação. Fotos ilustrativas: Unsplash.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../lp/app.js?v=20261203" defer></script>
+  <script src="../lp/simulador.js?v=20261203" defer></script>
+  <script src="../lp/calculadora.js?v=20261203" defer></script>
+</body>
+</html>

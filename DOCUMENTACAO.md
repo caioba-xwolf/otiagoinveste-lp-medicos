@@ -1,20 +1,50 @@
-# Nova LP — O Tiago Investe · Consultoria de investimentos para médicos (Café Digital)
+# Nova LP — O Tiago Investe · Consultoria de investimentos (Café Digital)
 
 Pasta: `nova-lp/`. É uma página estática, sem framework e sem build. Para publicar, suba o conteúdo da pasta para a raiz do domínio.
 
 ```
 nova-lp/
-├── index.html              ← landing page
+├── index.html              ← página geral (profissionais com R$ 50 mil+ investidos ou renda acima de R$ 5 mil/mês)
+├── medicos/index.html      ← página para médicos (a versão v7 que estava na raiz)
+├── calculadora/index.html  ← calculadora com download da simulação em PDF
 ├── obrigado/index.html     ← confirmação pós-envio (único lugar onde o Lead dispara)
 ├── privacidade/index.html  ← Aviso de Privacidade (RASCUNHO, precisa de dados reais)
 └── lp/
     ├── tracking.js         ← CONFIGURAÇÃO CENTRAL + Meta Pixel / GA4 / GTM + UTMs + modo prévia
     ├── app.js              ← formulário, eventos, CTA fixo, animações
-    ├── simulador.js        ← simulador de investimentos + carteira ilustrativa (sem dependências)
+    ├── simulador.js        ← simulador de investimentos + metas + carteira ilustrativa (sem dependências)
+    ├── calculadora.js      ← formulário da calculadora + gerador de PDF próprio (sem bibliotecas)
     ├── styles.css
     ├── fonts/manrope-latin.woff2
     └── img/ (fotos reais do Tiago, reaproveitadas do site atual)
 ```
+
+---
+
+## Versão 8 — site geral, /medicos e /calculadora (03/12/2026)
+
+**1. `/medicos/`**: recebe a página para médicos (v7) que estava na raiz, substituindo a página antiga dessa pasta. O HTML tem `data-root="../"` e `data-origem="medicos"`; o `app.js` usa `data-root` para levar ao `obrigado/` certo. O backup da página antiga de `/medicos` fica na pasta de backup do deploy.
+
+**2. Raiz (`/`)**: página geral para profissionais que têm **pelo menos R$ 50 mil investidos** ou **ganham acima de R$ 5 mil por mês**, sem dores de nicho. Mudanças em relação à de médicos:
+- Hero: "Você trabalha duro pelo seu dinheiro. Ele já está trabalhando por você?"
+- Nova seção **Para quem é** (R$ 50 mil+ ou R$ 5 mil+/mês, mais 4 dores gerais).
+- Simulador com **metas**: Primeiros R$ 100 mil, R$ 1 milhão (padrão) ou renda de R$ 5 mil/mês. Mostra em quanto tempo a meta pode ser atingida, o rendimento mensal projetado e uma linha de meta no gráfico.
+- Nova seção **Histórias reais**: 3 relatos sem nome, contados como história. São reais e autorizados pelos clientes, segundo o Tiago:
+  - R$ 1 milhão em 10 anos de acompanhamento;
+  - carteira reorganizada, mais diversificada e rentável;
+  - renda de cerca de R$ 10 mil/mês, patrimônio +R$ 100 mil em 5 meses, com R$ 89.490,94 vindos dos rendimentos.
+- Formulário: novo campo opcional **renda mensal** (`renda_mensal`) e envio de `origem` (geral / medicos).
+- FAQ: "Preciso ter muito dinheiro para começar?". Rodapé com links para Calculadora e Para médicos.
+- Os CTAs levam ao Café Digital (`#agendar`).
+
+**3. `/calculadora/`**: simulador com metas, mais o formulário **nome, sobrenome e e-mail**, que baixa a simulação em **PDF**.
+- O PDF tem 1 página A4 com dados, resultado, objetivo, comparação, gráfico, um CTA clicável para o Café Digital (UTM `utm_source=calculadora&utm_medium=pdf`) e os avisos.
+- É gerado no próprio navegador por `lp/calculadora.js`, sem biblioteca externa.
+- O contato é enviado ao `/enviar-lead.php` em **melhor esforço**: o download não depende do envio. O envio leva `origem: "calculadora"`, `telefone` vazio e um resumo da simulação, com o assunto "Nova simulação baixada na Calculadora".
+  - **A validar:** se o PHP exigir telefone, esses contatos não chegam por e-mail. Nesse caso, ajuste o PHP para aceitar telefone vazio quando `origem = calculadora`.
+- Evento `calculator_download` (Meta: evento personalizado `CalculadoraDownload`). **Não é Lead**: o Lead continua só no `/obrigado/`.
+
+**Cache:** a versão dos arquivos passou para `?v=20261203`.
 
 ---
 

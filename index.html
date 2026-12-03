@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-origem="geral">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Consultoria de investimentos para médicos | O Tiago Investe · Café Digital</title>
-  <meta name="description" content="Você dedicou anos para cuidar de outras pessoas. E quem está cuidando dos seus investimentos? Consultoria individual de investimentos para médicos com Tiago Lopes. Agende um Café Digital gratuito." />
+  <title>Consultoria de investimentos | O Tiago Investe · Café Digital</title>
+  <meta name="description" content="Você trabalha duro pelo seu dinheiro. Ele já está trabalhando por você? Consultoria individual de investimentos com Tiago Lopes: carteira montada, decisões explicadas e acompanhamento. Agende um Café Digital gratuito." />
   <link rel="canonical" href="https://otiagoinveste.com/" />
   <meta name="theme-color" content="#101D30" />
   <meta name="robots" content="index, follow" />
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://otiagoinveste.com/" />
-  <meta property="og:title" content="Você dedicou anos para cuidar de outras pessoas. E quem está cuidando dos seus investimentos?" />
-  <meta property="og:description" content="Consultoria individual de investimentos para médicos. Vamos tomar um Café Digital? Conversa individual e gratuita com Tiago Lopes." />
+  <meta property="og:title" content="Você trabalha duro pelo seu dinheiro. Ele já está trabalhando por você?" />
+  <meta property="og:description" content="Consultoria individual de investimentos com Tiago Lopes. Vamos tomar um Café Digital? Conversa individual e gratuita." />
   <meta property="og:image" content="https://otiagoinveste.com/lp/img/tiago-lopes-escritorio.webp" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -22,9 +22,9 @@
   <link rel="preload" href="lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="lp/img/tiago-lopes-escritorio.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 960px)" />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link rel="stylesheet" href="lp/styles.css?v=20261119" />
+  <link rel="stylesheet" href="lp/styles.css?v=20261203" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="lp/tracking.js?v=20261119" defer></script>
+  <script src="lp/tracking.js?v=20261203" defer></script>
 
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
     "name": "O Tiago Investe · Método M.A.P.A. dos Dividendos",
     "url": "https://otiagoinveste.com/",
     "image": "https://otiagoinveste.com/lp/img/tiago-lopes-escritorio.webp",
-    "description": "Consultoria individual de investimentos para médicos: carteira montada, decisões explicadas e acompanhamento. Primeiro passo: Café Digital gratuito.",
+    "description": "Consultoria individual de investimentos: carteira montada, decisões explicadas e acompanhamento. Primeiro passo: Café Digital gratuito.",
     "areaServed": "BR",
     "sameAs": ["https://www.youtube.com/@otiagoinveste"],
     "founder": { "@type": "Person", "name": "Tiago Lopes" }
@@ -80,10 +80,10 @@
       </a>
       <nav class="nav" aria-label="Seções da página">
         <a href="#simulador">Simulador</a>
+        <a href="#historias">Histórias</a>
         <a href="#metodo">Método</a>
-        <a href="#carteira">Carteira</a>
         <a href="#tiago">Quem sou eu</a>
-        <a href="#cafe-digital">Café Digital</a>
+        <a href="calculadora/">Calculadora</a>
       </nav>
       <a class="btn btn-sm" href="#agendar" data-cta="header">Agendar Café Digital</a>
     </div>
@@ -95,28 +95,14 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">O Tiago Investe | Consultoria de investimentos para médicos</p>
-          <h1 id="hero-title">Médico(a), você dedicou anos para cuidar de outras pessoas. <span class="gold">E quem está cuidando dos seus investimentos?</span></h1>
-          <script>
-            /* Teste A/B futuro: ?hv=a troca a headline (uma variante por vez). */
-            (function () {
-              var V = {
-                a: 'Médico(a), você trabalha para construir sua renda. <span class="gold">Eu ajudo você a construir seus investimentos.</span>'
-              };
-              var hv = (new URLSearchParams(location.search).get("hv") || "").toLowerCase();
-              if (!V[hv]) { try { hv = sessionStorage.getItem("lp_hv") || ""; } catch (e) { hv = ""; } }
-              if (V[hv]) {
-                document.getElementById("hero-title").innerHTML = V[hv];
-                try { sessionStorage.setItem("lp_hv", hv); } catch (e) {}
-              }
-              document.documentElement.setAttribute("data-hv", V[hv] ? hv : "controle");
-            })();
-          </script>
-          <p class="hero-sub">Entre plantões, pacientes e consultório, você construiu uma carreira que exige dedicação todos os dias. <span class="only-desktop-inline">Mas já parou para pensar se o dinheiro que conquista com tanto trabalho está sendo investido de forma alinhada ao futuro que deseja?</span></p>
+          <p class="eyebrow">O Tiago Investe | Consultoria de investimentos</p>
+          <h1 id="hero-title">Você trabalha duro pelo seu dinheiro. <span class="gold">Ele já está trabalhando por você?</span></h1>
+          <p class="hero-sub">O salário cai na conta, as contas vão embora e o que sobra fica parado ou espalhado, sem estratégia. <span class="only-desktop-inline">Não precisa ser assim.</span></p>
+          <p class="hero-sub">Eu sou <strong>Tiago Lopes</strong> e ajudo profissionais a montar e acompanhar uma carteira de investimentos, com orientação individual e explicações simples. <strong>Você não precisa entender de mercado: eu ajudo você em cada etapa.</strong></p>
 
           <div class="hero-invite">
             <p class="hero-invite-title"><svg aria-hidden="true"><use href="#i-coffee"/></svg>Vamos tomar um Café Digital?</p>
-            <p class="hero-invite-text">Quero conhecer seus objetivos, analisar sua carteira atual — se você já investe — e ajudar você a identificar os primeiros passos para estruturar seus investimentos com o Método M.A.P.A.</p>
+            <p class="hero-invite-text">Quero conhecer seus objetivos, olhar seus investimentos — se você já investe — e ajudar você a enxergar os primeiros passos com o Método M.A.P.A.</p>
             <a class="btn" href="#agendar" data-cta="hero">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <p class="micro">Conversa individual e gratuita, diretamente comigo.</p>
           </div>
@@ -137,74 +123,44 @@
       </div>
     </section>
 
-    <!-- 2. SUA CARREIRA E SEU FUTURO ================================ -->
-    <section class="section bg-white" id="futuro" aria-labelledby="s-car-title">
+    <!-- 2. PARA QUEM É ============================================== -->
+    <section class="section bg-white" id="para-quem" aria-labelledby="s-pq-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Sua carreira e o seu futuro</p>
-          <h2 class="h-section" id="s-car-title">Sua carreira foi construída com dedicação. <span class="gold">Sua liberdade financeira também precisa de planejamento.</span></h2>
-          <p class="lead">Você passou anos estudando, se especializando e construindo sua trajetória na medicina. Hoje, sua renda pode depender de consultas, plantões, procedimentos ou da operação da sua clínica.</p>
-          <p class="lead">Mas você já pensou em como gostaria que fosse sua rotina daqui a 10 ou 20 anos?</p>
+          <p class="eyebrow">Para quem é</p>
+          <h2 class="h-section" id="s-pq-title">Para quem já ganha bem, <span class="gold">mas sente que o dinheiro poderia render muito mais.</span></h2>
+          <p class="lead">O Café Digital é para profissionais que se encaixam em pelo menos um destes perfis:</p>
         </div>
-        <ul class="future">
-          <li class="future-card is-big reveal">
-            <img src="https://images.unsplash.com/photo-1675270855267-3c73bfd13849?auto=format&fit=crop&w=1000&h=760&q=70" alt="Médica trabalhando no computador em seu consultório" width="1000" height="760" loading="lazy" decoding="async" />
-            <div class="future-text"><h3>Continuar na medicina por escolha</h3><p>Talvez você queira trabalhar exatamente como hoje — sabendo que essa é uma escolha, não uma necessidade financeira.</p></div>
-          </li>
-          <li class="future-card reveal">
-            <img src="https://images.unsplash.com/photo-1758598303702-acbab724cd9f?auto=format&fit=crop&w=700&h=520&q=70" alt="Homem descansando no sofá de casa" width="700" height="520" loading="lazy" decoding="async" />
-            <div class="future-text"><h3>Diminuir os plantões</h3><p>Ou atender menos pacientes por dia.</p></div>
-          </li>
-          <li class="future-card reveal">
-            <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?auto=format&fit=crop&w=700&h=520&q=70" alt="Família jovem brincando com os filhos em um campo" width="700" height="520" loading="lazy" decoding="async" />
-            <div class="future-text"><h3>Mais tempo com a família</h3><p>Estar presente nos momentos que importam.</p></div>
-          </li>
-          <li class="future-card reveal">
-            <img src="https://images.unsplash.com/photo-1623556710453-d76c4ea26d1e?auto=format&fit=crop&w=700&h=520&q=70" alt="Casal viajando por uma cidade histórica na Itália" width="700" height="520" loading="lazy" decoding="async" />
-            <div class="future-text"><h3>Viajar com tranquilidade</h3><p>Sem culpa por estar longe da agenda.</p></div>
-          </li>
-          <li class="future-card reveal">
-            <img src="https://images.unsplash.com/photo-1528256507509-cc4facea43f6?auto=format&fit=crop&w=700&h=520&q=70" alt="Pai brincando com o filho ao pôr do sol" width="700" height="520" loading="lazy" decoding="async" />
-            <div class="future-text"><h3>Mais tranquilidade</h3><p>Saber que existe um plano para seus investimentos cobrirem suas despesas.</p></div>
-          </li>
-        </ul>
-        <p class="statement future-close reveal">É para ajudar a construir esse futuro que <span class="gold">seus investimentos precisam de uma estratégia.</span></p>
-      </div>
-    </section>
-
-    <!-- 3. GANHAR BEM NÃO É INVESTIR BEM ============================ -->
-    <section class="section bg-off" id="problema" aria-labelledby="s-prob-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Um ponto de atenção</p>
-          <h2 class="h-section" id="s-prob-title">Ganhar bem não é a mesma coisa que investir bem.</h2>
-          <p class="lead">Uma carreira de sucesso pode gerar uma boa renda. Mas construir uma carteira de investimentos exige objetivos claros, estratégia e acompanhamento.</p>
+        <div class="fit-row reveal">
+          <div class="fit-card"><span class="fit-k">R$ 50 mil+</span><p>Você já tem <strong>pelo menos R$ 50 mil investidos</strong> e quer uma estratégia para eles.</p></div>
+          <span class="fit-or" aria-hidden="true">ou</span>
+          <div class="fit-card"><span class="fit-k">R$ 5 mil+/mês</span><p>Você <strong>ganha acima de R$ 5 mil por mês</strong> e quer transformar parte disso em patrimônio.</p></div>
         </div>
         <ul class="cards cols-4">
           <li class="card reveal">
             <span class="icon-box" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span>
-            <h3>Renda sem planejamento</h3>
-            <p>Você trabalha, recebe e paga suas contas, mas nem sempre transforma parte dessa renda em investimentos consistentes.</p>
+            <h3>Dinheiro parado</h3>
+            <p>Na poupança, na conta corrente ou em aplicações que você nem lembra por que escolheu.</p>
           </li>
           <li class="card reveal">
             <span class="icon-box" aria-hidden="true"><svg><use href="#i-compass"/></svg></span>
             <h3>Investimentos sem estratégia</h3>
-            <p>Você tem dinheiro aplicado, mas não sabe exatamente como cada investimento contribui para seus objetivos.</p>
+            <p>Você tem aplicações, mas não sabe se elas fazem sentido juntas — nem para onde estão levando você.</p>
           </li>
           <li class="card reveal">
             <span class="icon-box" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
             <h3>Falta de tempo</h3>
-            <p>Entre pacientes, consultório e família, acompanhar o mercado financeiro acaba ficando para depois.</p>
+            <p>Entre trabalho, família e compromissos, acompanhar o mercado sempre fica para depois.</p>
           </li>
           <li class="card reveal">
             <span class="icon-box" aria-hidden="true"><svg><use href="#i-route"/></svg></span>
-            <h3>Futuro pouco definido</h3>
-            <p>Você sabe quanto ganha hoje, mas talvez ainda não tenha definido quanto deseja construir para o futuro.</p>
+            <h3>Medo de errar</h3>
+            <p>São tantas opções e opiniões que é mais fácil não mexer em nada. E o tempo vai passando.</p>
           </li>
         </ul>
         <div class="conclusion reveal">
           <svg aria-hidden="true"><use href="#i-info"/></svg>
-          <p>O primeiro passo não é escolher uma ação ou um fundo. É entender onde você está e onde deseja chegar.</p>
+          <p>Ganhar bem não é a mesma coisa que investir bem. O primeiro passo é entender onde você está e onde quer chegar.</p>
         </div>
       </div>
     </section>
@@ -214,13 +170,22 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Simulador de investimentos</p>
-          <h2 class="h-section" id="s-sim-title">Quanto seus investimentos podem representar no futuro?</h2>
-          <p class="lead">Faça uma simulação e visualize como o tempo e os aportes regulares podem influenciar o crescimento do seu patrimônio.</p>
+          <h2 class="h-section" id="s-sim-title">Quanto seus investimentos podem render até o seu objetivo?</h2>
+          <p class="lead">Escolha um objetivo e veja em quanto tempo ele pode ser alcançado e quanto o seu patrimônio pode render por mês.</p>
           <p class="sim-lead-note">A simulação é ilustrativa e não representa promessa de rentabilidade.</p>
         </div>
 
         <div class="sim reveal" id="sim">
           <form class="sim-controls" id="sim-form" novalidate onsubmit="return false">
+            <fieldset class="sim-field goal-field">
+              <legend>Seu objetivo</legend>
+              <div class="goal-chips" role="group" aria-label="Escolha um objetivo">
+                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="100000" data-rotulo="Primeiros R$ 100 mil" aria-pressed="false">Primeiros R$ 100 mil</button>
+                <button type="button" class="goal-chip" data-tipo="patrimonio" data-valor="1000000" data-rotulo="R$ 1 milhão" aria-pressed="true">R$ 1 milhão</button>
+                <button type="button" class="goal-chip" data-tipo="renda" data-valor="5000" data-rotulo="Renda de R$ 5 mil/mês" aria-pressed="false">Renda de R$ 5 mil/mês</button>
+              </div>
+            </fieldset>
+
             <div class="sim-field">
               <div class="sim-label-row"><label for="sim-p">Patrimônio inicial investido</label><output id="sim-p-out" for="sim-p">R$ 100.000</output></div>
               <div class="sim-input-row">
@@ -258,6 +223,11 @@
           </form>
 
           <div class="sim-results">
+            <div class="goal-box" aria-live="polite">
+              <p class="goal-k">Seu objetivo</p>
+              <p class="goal-out" id="goal-out"></p>
+              <p class="goal-renda">Rendimento mensal projetado ao final do prazo: <b id="goal-renda">—</b> <small>sem consumir o patrimônio</small></p>
+            </div>
             <div class="sim-stats" aria-live="polite" id="sim-stats">
               <div class="stat"><span>Patrimônio inicial</span><b id="st-p">—</b></div>
               <div class="stat"><span>Total de aportes</span><b id="st-a">—</b></div>
@@ -307,6 +277,42 @@
       </div>
     </section>
 
+    <!-- 4b. HISTÓRIAS REAIS ======================================== -->
+    <section class="section bg-off" id="historias" aria-labelledby="s-hist-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Histórias reais</p>
+          <h2 class="h-section" id="s-hist-title">Três pessoas, três pontos de partida. <span class="gold">Uma decisão em comum.</span></h2>
+          <p class="lead">Histórias de clientes do meu acompanhamento, contadas com autorização e sem identificação.</p>
+        </div>
+        <ul class="tales">
+          <li class="tale reveal">
+            <p class="tale-kicker">10 anos de acompanhamento</p>
+            <h3 class="tale-title">O primeiro milhão não veio de um golpe de sorte.</h3>
+            <p>Quando começamos a trabalhar juntos, o objetivo parecia distante. Não houve aposta milagrosa nem atalho: houve metas claras, aportes com regra e uma carteira acompanhada de perto, revisada a cada mudança de vida e de mercado.</p>
+            <p>Mês após mês, o patrimônio foi crescendo. Dez anos depois, ele chegou ao primeiro <strong>R$ 1 milhão investido</strong>.</p>
+            <p class="tale-lesson">Constância e acompanhamento vencem a pressa.</p>
+          </li>
+          <li class="tale reveal">
+            <p class="tale-kicker">Carteira reorganizada</p>
+            <h3 class="tale-title">Ele já investia. Só não sabia para onde estava indo.</h3>
+            <p>A carteira tinha sido montada aos pedaços: um produto indicado aqui, outro ali, sem que nenhum conversasse com os objetivos dele. Parecia diversificada, mas não tinha direção.</p>
+            <p>Reorganizamos tudo com o Método M.A.P.A., dando uma função a cada investimento. A carteira ficou <strong>mais diversificada, mais rentável</strong> — e, pela primeira vez, ele entendia o que tinha e por quê.</p>
+            <p class="tale-lesson">Ter investimentos é diferente de ter uma estratégia.</p>
+          </li>
+          <li class="tale reveal">
+            <p class="tale-kicker">Cerca de R$ 10 mil por mês</p>
+            <h3 class="tale-title">“Juntar R$ 100 mil? Com o meu salário, impossível.”</h3>
+            <p>Era o que ele pensava. Ganhando cerca de R$ 10 mil por mês, achava que patrimônio de verdade era coisa para quem ganhava muito mais — ou para quem vivia cortando o cafezinho e o almoço.</p>
+            <p>Com o método, o dinheiro dele passou a trabalhar. Em 5 meses, o patrimônio cresceu <strong>R$ 100 mil</strong> — e <strong>R$ 89.490,94 vieram só dos rendimentos</strong>. Sem abrir mão do café nem do almoço.</p>
+            <p class="tale-lesson">O problema raramente é o quanto você ganha. É o que você faz com o que já tem.</p>
+          </li>
+        </ul>
+        <p class="stories-note reveal">Relatos reais de clientes, publicados com autorização e sem identificação. Resultados individuais dependem do patrimônio, dos aportes, do prazo e das condições de mercado, e não representam garantia de rentabilidade futura.</p>
+        <div class="cafe-cta reveal" style="margin-top:28px"><a class="btn" href="#agendar" data-cta="historias">Quero escrever a minha história <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </section>
+
     <!-- 5. VOCÊ NÃO PRECISA INVESTIR SOZINHO ======================== -->
     <section class="section bg-navy" id="sozinho" aria-labelledby="s-solo-title">
       <div class="container solo-grid">
@@ -314,8 +320,8 @@
           <p class="eyebrow">Você não está sozinho</p>
           <h2 class="h-section" id="s-solo-title">Você já tem uma profissão. <span class="gold">Não precisa assumir outra para cuidar dos seus investimentos.</span></h2>
           <div class="solo-body">
-            <p class="solo-intro">Eu sou <strong>Tiago Lopes</strong>, consultor de investimentos, e ajudo médicos a montar e acompanhar suas carteiras, com explicações simples e orientação individual. <strong>Você não precisa dominar o mercado financeiro: eu ajudo você a compreender cada etapa.</strong></p>
-            <p>Eu sei que sua rotina pode ser imprevisível. Existem plantões que se estendem, atendimentos que atrasam e dias em que simplesmente não sobra tempo para acompanhar o mercado.</p>
+            <p class="solo-intro">Eu sou <strong>Tiago Lopes</strong>, consultor de investimentos, e ajudo profissionais a montar e acompanhar suas carteiras, com explicações simples e orientação individual. <strong>Você não precisa dominar o mercado financeiro: eu ajudo você a compreender cada etapa.</strong></p>
+            <p>Eu sei que sua rotina é corrida. Entre trabalho, família e compromissos, sobra pouco tempo — e menos ainda vontade — de acompanhar o mercado financeiro.</p>
             <p>Por isso, meu trabalho é ajudar você a construir uma carteira de investimentos compatível com a sua realidade. Eu explico todas as orientações, ajudo você a compreender suas alternativas e acompanho os ajustes necessários.</p>
             <p>Se você não souber como executar alguma operação, eu oriento você durante o processo.</p>
           </div>
@@ -561,11 +567,22 @@
               <p class="field-error" id="e-patr" aria-live="polite"></p>
             </div>
             <div class="field">
+              <label for="f-renda">Qual é a sua renda mensal?</label>
+              <select id="f-renda" name="renda_mensal">
+                <option value="" selected>Selecione uma faixa</option>
+                <option>Até R$ 5 mil</option>
+                <option>De R$ 5 mil a R$ 10 mil</option>
+                <option>De R$ 10 mil a R$ 20 mil</option>
+                <option>Acima de R$ 20 mil</option>
+                <option>Prefiro não informar</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="f-obj">Qual é o seu principal objetivo?</label>
               <select id="f-obj" name="objetivo" required aria-describedby="e-obj">
                 <option value="" disabled selected>Selecione um objetivo</option>
                 <option>Ter uma renda passiva que pague minhas contas</option>
-                <option>Diminuir minha dependência dos plantões</option>
+                <option>Fazer meu dinheiro render mais</option>
                 <option>Organizar minha carteira atual</option>
                 <option>Começar a investir com orientação</option>
                 <option>Planejar minha aposentadoria</option>
@@ -614,8 +631,8 @@
             <div class="answer"><p>Sim. Podemos conversar sobre seus objetivos e avaliar por onde começar.</p></div>
           </details>
           <details>
-            <summary>Vou precisar acompanhar o mercado todos os dias?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-            <div class="answer"><p>Não é necessário acompanhar cada movimento do mercado diariamente. O acompanhamento busca organizar sua estratégia e orientar as decisões relevantes.</p></div>
+            <summary>Preciso ter muito dinheiro para começar?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="answer"><p>O Café Digital é pensado para quem já tem pelo menos R$ 50 mil investidos ou ganha acima de R$ 5 mil por mês. Se ainda não é o seu caso, use a <a href="calculadora/">calculadora gratuita</a> para planejar seus próximos passos.</p></div>
           </details>
           <details>
             <summary>Quem executa as operações?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
@@ -642,7 +659,7 @@
       <img class="final-bg" src="https://images.unsplash.com/photo-1760532889978-c0168d2a4bbc?auto=format&fit=crop&w=1600&h=900&q=65" alt="" width="1600" height="900" loading="lazy" decoding="async" />
       <div class="container final-inner reveal">
         <p class="eyebrow">O próximo passo</p>
-        <h2 id="s9-title">Médico(a), você já dedica boa parte do seu tempo à medicina. <span class="gold">Eu ajudo você a organizar seus investimentos para construir mais liberdade.</span></h2>
+        <h2 id="s9-title">Você já trabalha pelo seu dinheiro. <span class="gold">Agora, coloque o seu dinheiro para trabalhar por você.</span></h2>
         <p class="lead">E podemos começar com um Café Digital.</p>
         <a class="btn" href="#agendar" data-cta="final">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <p class="micro">Gratuito • Individual • Diretamente com Tiago Lopes</p>
@@ -656,6 +673,8 @@
         <p><strong style="color:#fff;font-family:var(--font-head)">O Tiago Investe</strong> · Tiago Lopes · Método M.A.P.A. dos Dividendos · © <span id="ano">2026</span></p>
         <div class="footer-links">
           <a href="https://www.youtube.com/@otiagoinveste" target="_blank" rel="noopener">YouTube</a>
+          <a href="calculadora/">Calculadora</a>
+          <a href="medicos/">Para médicos</a>
           <a href="privacidade/">Aviso de Privacidade</a>
           <span>Desenvolvido por <a href="https://www.instagram.com/rp.experts/" target="_blank" rel="noopener noreferrer">@RendaPrevisível</a></span>
         </div>
@@ -671,7 +690,7 @@
     <a class="btn" href="#agendar" data-cta="sticky_mobile" tabindex="-1">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="lp/app.js?v=20261119" defer></script>
-  <script src="lp/simulador.js?v=20261119" defer></script>
+  <script src="lp/app.js?v=20261203" defer></script>
+  <script src="lp/simulador.js?v=20261203" defer></script>
 </body>
 </html>

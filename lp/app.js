@@ -78,6 +78,9 @@
   /* =========================================================
      FORMULÁRIO
      ========================================================= */
+  // Raiz do site relativa a esta página ("" na raiz, "../" em /medicos/ e /calculadora/).
+  var ROOT = document.documentElement.getAttribute("data-root") || "";
+
   var form = document.getElementById("lead-form");
   if (!form) return;
   window.__lpFormReady = true; // o handler abaixo assume o envio (com preventDefault)
@@ -189,6 +192,8 @@
       telefone: tel,
       whatsapp: tel,
       especialidade: $("f-esp") ? $("f-esp").value.trim() : "",
+      renda_mensal: $("f-renda") ? $("f-renda").value : "",
+      origem: document.documentElement.getAttribute("data-origem") || "",
       patrimonio_investido: fields.patrimonio_investido.el.value,
       objetivo: fields.objetivo.el.value,
       pagina: window.location.pathname.replace(/\/$/, "") || "/",
@@ -204,7 +209,7 @@
     // Modo prévia (fora do domínio oficial): não envia dados nem gera Lead.
     if (C.demo) {
       showAlert("Prévia de demonstração: nenhum dado foi enviado. No site oficial, este botão envia o cadastro e leva à página de confirmação.");
-      setTimeout(function () { window.location.href = "obrigado/?demo=1"; }, 2200);
+      setTimeout(function () { window.location.href = ROOT + "obrigado/?demo=1"; }, 2200);
       return;
     }
 
@@ -241,7 +246,7 @@
             variante_hero: payload.variante_hero
           }));
         } catch (err) {}
-        window.location.href = "obrigado/";
+        window.location.href = ROOT + "obrigado/";
       })
       .catch(function (err) {
         clearTimeout(timer);

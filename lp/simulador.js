@@ -41,7 +41,17 @@
     var capital = o.P + aportes;
     return { A: A, B: B, C: C, vf: vf, aportes: aportes, capital: capital, rendimentos: vf - capital, iMensal: i };
   }
-  window.LPSim = { monthlyRate: monthlyRate, futureValue: futureValue, simulate: simulate };
+  // Meses até atingir um alvo de patrimônio (null se passar de maxMeses)
+  function monthsToTarget(P, A, i, alvo, maxMeses) {
+    maxMeses = maxMeses || 600;
+    if (P >= alvo) return 0;
+    for (var m = 1; m <= maxMeses; m++) if (futureValue(P, A, i, m) >= alvo) return m;
+    return null;
+  }
+  // Patrimônio necessário para gerar uma renda mensal, sem consumir o principal
+  function patrimonioParaRenda(rendaMensal, i) { return i > 0 ? rendaMensal / i : Infinity; }
+  window.LPSim = { monthlyRate: monthlyRate, futureValue: futureValue, simulate: simulate,
+                   monthsToTarget: monthsToTarget, patrimonioParaRenda: patrimonioParaRenda };
 
   /* ---------------- Formatação ---------------- */
   var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
@@ -63,6 +73,8 @@
     var inInfl = $("sim-infl");
     var chartEl = $("sim-chart"), tip = $("sim-tip");
     var cmpBtns = root.querySelectorAll(".cmp");
+    var goalChips = document.querySelectorAll(".goal-chip");
+    var goal = null; // { tipo: "patrimonio"|"renda", valor, rotulo }
     var interacted = false;
     var state = { P: 100000, aporte: 3000, anos: 20, taxa: 0.10, inflacao: 0.04 };
     var ready = false;
@@ -115,6 +127,50 @@
       inR.addEventListener("blur", function () { inR.value = String(+(state.taxa * 100).toFixed(2)); });
     }
 
+    // Objetivo (opcional): metas pré-definidas
+    function setGoal(btn) {
+      goalChips.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      goal = btn ? { tipo: btn.getAttribute("data-tipo"), valor: +btn.getAttribute("data-valor"), rotulo: btn.getAttribute("data-rotulo") || btn.textContent.trim() } : null;
+      schedule();
+    }
+    goalChips.forEach(function (b) {
+      b.addEventListener("click", function () {
+        setGoal(b);
+        track("simulator_goal", { goal: b.getAttribute("data-rotulo") || b.textContent.trim() });
+      });
+    });
+    var pre = document.querySelector('.goal-chip[aria-pressed="true"]');
+    if (pre) goal = { tipo: pre.getAttribute("data-tipo"), valor: +pre.getAttribute("data-valor"), rotulo: pre.getAttribute("data-rotulo") || pre.textContent.trim() };
+
+    function fmtPrazo(m) {
+      if (m === 0) return "você já atinge esse objetivo";
+      var a = Math.floor(m / 12), r = m % 12, t = [];
+      if (a) t.push(a + (a === 1 ? " ano" : " anos"));
+      if (r) t.push(r + (r === 1 ? " mês" : " meses"));
+      return "em cerca de " + t.join(" e ");
+    }
+    function goalTarget() {
+      if (!goal) return null;
+      return goal.tipo === "renda" ? patrimonioParaRenda(goal.valor, last.iMensal) : goal.valor;
+    }
+    function renderGoal() {
+      var out = document.getElementById("goal-out");
+      if (!out) return;
+      var rendaFim = last.vf * last.iMensal;
+      var rf = document.getElementById("goal-renda");
+      if (rf) rf.textContent = money(rendaFim);
+      if (!goal) { out.textContent = ""; return; }
+      var alvo = goalTarget();
+      var m = monthsToTarget(state.P, state.aporte, last.iMensal, alvo, 600);
+      var txt = goal.tipo === "renda"
+        ? "Para gerar " + money(goal.valor) + " por mês sem consumir o principal, seria preciso ter cerca de " + money(alvo) + " investidos. "
+        : "";
+      txt += m === null
+        ? "Com esses valores, o objetivo levaria mais de 50 anos. Que tal ajustar o aporte mensal?"
+        : "Com " + money(state.P) + " iniciais e " + money(state.aporte) + " por mês, " + fmtPrazo(m) + " (projeção).";
+      out.textContent = txt;
+    }
+
     // Comparação: destaca a curva "Sem método" ou "Com o Método M.A.P.A."
     cmpBtns.forEach(function (b) {
       b.addEventListener("click", function () {
@@ -158,6 +214,7 @@
       chartEl.setAttribute("aria-label",
         "Evolução projetada em " + state.anos + " anos: com o Método M.A.P.A. " + money(com) +
         "; sem método " + money(sem) + "; dinheiro parado, em poder de compra, " + money(last.A[state.anos]) + ".");
+      renderGoal();
       drawChart();
     }
 
@@ -190,7 +247,9 @@
       // 6% → 8% → 10%, o eixo não muda e a curva sobe de forma visível.
       var rScale = Math.max(state.taxa, 0.10);
       var topScale = futureValue(state.P, state.aporte, monthlyRate(rScale), N * 12);
-      var maxV = niceMax(Math.max(topScale, Math.max.apply(null, last.C.concat(last.B, last.A))) * 1.04);
+      var alvo = goalTarget();
+      var showAlvo = alvo && isFinite(alvo) && alvo <= topScale * 3;
+      var maxV = niceMax(Math.max(topScale, showAlvo ? alvo : 0, Math.max.apply(null, last.C.concat(last.B, last.A))) * 1.04);
       var x = function (y) { return pad.l + (N === 0 ? 0 : (y / N) * iw); };
       var yv = function (v) { return pad.t + ih - (Math.max(0, v) / maxV) * ih; };
       geo = { x: x, yv: yv, pad: pad, iw: iw, ih: ih, W: W, H: H, N: N };
@@ -214,6 +273,12 @@
 
       function path(series) {
         return series.map(function (v, k) { return (k ? "L" : "M") + x(k).toFixed(1) + " " + yv(v).toFixed(1); }).join(" ");
+      }
+      // linha da meta (objetivo escolhido)
+      if (showAlvo) {
+        el("line", { x1: pad.l, x2: W - pad.r, y1: yv(alvo), y2: yv(alvo), class: "goal-line" }, svg);
+        var gt = el("text", { x: W - pad.r - 4, y: yv(alvo) - 6, class: "goal-label", "text-anchor": "end" }, svg);
+        gt.textContent = "Meta: " + moneyShort(alvo);
       }
       // área do cenário C
       el("path", { d: path(last.C) + " L" + x(N) + " " + yv(0) + " L" + x(0) + " " + yv(0) + " Z", class: "area-c" }, svg);
@@ -274,6 +339,14 @@
 
     // Só calcula e desenha quando o simulador se aproxima da tela
     // (evita trabalho na thread principal durante o carregamento).
+    // Acesso aos dados atuais (usado pela calculadora para gerar o PDF)
+    window.LPSim.current = function () {
+      if (!ready) start();
+      if (!last) last = simulate(state);
+      return { state: JSON.parse(JSON.stringify(state)), sim: last, goal: goal, alvo: goalTarget(),
+               mesesMeta: goal ? monthsToTarget(state.P, state.aporte, last.iMensal, goalTarget(), 600) : null };
+    };
+
     function start() {
       if (ready) return;
       ready = true;
