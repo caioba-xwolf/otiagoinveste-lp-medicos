@@ -54,6 +54,15 @@ nova-lp/
 
 ---
 
+## Ajustes de 04/12/2026 (depois da v8)
+
+- **/medicos com a mesma estrutura da página principal**, mas falando com médicos: o hero, as seções de carreira e plantões, o formulário com especialidade e o FAQ continuam específicos.
+  - O simulador saiu e entrou o CTA "Simular meu objetivo", que leva para `../calculadora/`.
+  - Entrou a seção de histórias reais.
+  - O menu e o rodapé ficaram iguais aos da principal.
+- **Registro na CVM fora do site**, a pedido do cliente: ele já consta na apresentação. A credencial "Consultor de valores mobiliários / Registro na CVM" e os comentários sobre CVM foram removidos da home e da /medicos.
+- Cache: `?v=20261207`.
+
 ## Deploy em produção — v8 (04/12/2026)
 
 **Enviado para `public_html`:**

@@ -22,9 +22,9 @@
   <link rel="preload" href="../lp/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../lp/img/tiago-lopes-escritorio.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 960px)" />
   <link rel="preconnect" href="https://images.unsplash.com" />
-  <link rel="stylesheet" href="../lp/styles.css?v=20261206" />
+  <link rel="stylesheet" href="../lp/styles.css?v=20261207" />
   <script>document.documentElement.classList.add("js");</script>
-  <script src="../lp/tracking.js?v=20261206" defer></script>
+  <script src="../lp/tracking.js?v=20261207" defer></script>
 
   <script type="application/ld+json">
   {
@@ -79,11 +79,10 @@
         </span>
       </a>
       <nav class="nav" aria-label="Seções da página">
-        <a href="#simulador">Simulador</a>
+        <a href="#historias">Histórias</a>
         <a href="#metodo">Método</a>
-        <a href="#carteira">Carteira</a>
         <a href="#tiago">Quem sou eu</a>
-        <a href="#cafe-digital">Café Digital</a>
+        <a href="../calculadora/">Simulador</a>
       </nav>
       <a class="btn btn-sm" href="#agendar" data-cta="header">Agendar Café Digital</a>
     </div>
@@ -209,101 +208,62 @@
       </div>
     </section>
 
-    <!-- 4. SIMULADOR ================================================ -->
+    <!-- 4. CTA PARA A CALCULADORA ================================== -->
     <section class="section bg-white" id="simulador" aria-labelledby="s-sim-title">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Simulador de investimentos</p>
-          <h2 class="h-section" id="s-sim-title">Quanto seus investimentos podem representar no futuro?</h2>
-          <p class="lead">Faça uma simulação e visualize como o tempo e os aportes regulares podem influenciar o crescimento do seu patrimônio.</p>
-          <p class="sim-lead-note">A simulação é ilustrativa e não representa promessa de rentabilidade.</p>
-        </div>
-
-        <div class="sim reveal" id="sim">
-          <form class="sim-controls" id="sim-form" novalidate onsubmit="return false">
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-p">Patrimônio inicial investido</label><output id="sim-p-out" for="sim-p">R$ 100.000</output></div>
-              <div class="sim-input-row">
-                <span class="prefix">R$</span>
-                <input id="sim-p" type="text" inputmode="numeric" autocomplete="off" value="100.000" data-min="0" data-max="20000000" aria-describedby="sim-p-help" />
-              </div>
-              <input class="sim-range" type="range" id="sim-p-range" min="0" max="2000000" step="10000" value="100000" aria-label="Ajustar patrimônio inicial" />
-              <p class="sim-help" id="sim-p-help">De R$ 0 a R$ 20 milhões.</p>
-            </div>
-
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-a">Aporte mensal</label><output id="sim-a-out" for="sim-a">R$ 3.000</output></div>
-              <div class="sim-input-row">
-                <span class="prefix">R$</span>
-                <input id="sim-a" type="text" inputmode="numeric" autocomplete="off" value="3.000" data-min="0" data-max="1000000" aria-describedby="sim-a-help" />
-              </div>
-              <input class="sim-range" type="range" id="sim-a-range" min="0" max="50000" step="500" value="3000" aria-label="Ajustar aporte mensal" />
-              <p class="sim-help" id="sim-a-help">De R$ 0 a R$ 1 milhão por mês.</p>
-            </div>
-
-            <div class="sim-field">
-              <div class="sim-label-row"><label for="sim-n">Prazo</label><output id="sim-n-out" for="sim-n">20 anos</output></div>
-              <input class="sim-range" type="range" id="sim-n" min="1" max="40" step="1" value="20" />
-            </div>
-
-
-            <div class="sim-field sim-infl">
-              <div class="sim-label-row"><label for="sim-infl">Inflação considerada</label></div>
-              <div class="sim-input-row small">
-                <input id="sim-infl" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4" aria-describedby="sim-infl-help" />
-                <span class="suffix">% ao ano</span>
-              </div>
-              <p class="sim-help" id="sim-infl-help">Mostra quanto o dinheiro parado perde de poder de compra.</p>
-            </div>
-          </form>
-
-          <div class="sim-results">
-            <div class="sim-stats" aria-live="polite" id="sim-stats">
-              <div class="stat"><span>Patrimônio inicial</span><b id="st-p">—</b></div>
-              <div class="stat"><span>Total de aportes</span><b id="st-a">—</b></div>
-              <div class="stat stat-main"><span>Valor final projetado</span><b id="st-vf">—</b></div>
-              <div class="stat stat-gain"><span>Rendimentos projetados</span><b id="st-g">—</b></div>
-            </div>
-            <p class="sim-capital">Capital aportado (inicial + aportes): <b id="st-cap">—</b></p>
-
-            <div class="sim-compare">
-              <p class="cmp-title">Compare os caminhos, com a mesma taxa de 10% ao ano:</p>
-              <div class="cmp-row" role="group" aria-label="Destacar cenário no gráfico">
-                <button type="button" class="cmp cmp-sem" data-line="b" aria-pressed="false">
-                  <span class="cmp-k">Sem método</span>
-                  <b id="cmp-sem">—</b>
-                  <small>Só o valor inicial investido, sem novos aportes.</small>
-                </button>
-                <button type="button" class="cmp cmp-com" data-line="c" aria-pressed="true">
-                  <span class="cmp-k">Com o Método M.A.P.A.</span>
-                  <b id="cmp-com">—</b>
-                  <small>Valor inicial + aporte com regra todo mês, reinvestindo os rendimentos.</small>
-                </button>
-              </div>
-              <p class="cmp-diff">Diferença projetada: <b id="cmp-diff">—</b></p>
-            </div>
-
-            <div class="sim-chart-wrap">
-              <div class="sim-legend" aria-hidden="true">
-                <span><i class="lg-c"></i>Com o Método M.A.P.A.</span>
-                <span><i class="lg-b"></i>Sem método</span>
-                <span><i class="lg-a"></i>Dinheiro parado (poder de compra)</span>
-              </div>
-              <div class="sim-chart" id="sim-chart" role="img" aria-label="Gráfico da evolução projetada do patrimônio" data-focus="c"></div>
-              <div class="sim-tip" id="sim-tip" hidden></div>
-            </div>
-            <p class="sim-disclaimer">Projeção matemática com taxa constante, sem considerar impostos, taxas ou oscilações de mercado. Os dois cenários usam a mesma taxa: a diferença vem dos aportes e do reinvestimento. Não é promessa de rentabilidade — resultados reais podem ser diferentes e investimentos envolvem riscos.</p>
-          </div>
-        </div>
-
-        <div class="sim-note reveal">
-          <img src="../lp/img/tiago-lopes-retrato.webp" alt="" width="64" height="64" loading="lazy" decoding="async" />
+        <div class="sim-cta reveal">
           <div>
-            <p>“Essa é uma simulação matemática. Na vida real, precisamos considerar seus objetivos, prazos, riscos e necessidades. <strong>É justamente sobre isso que quero conversar com você no nosso Café Digital.</strong>”</p>
-            <p class="sim-note-sign">— Tiago Lopes</p>
+            <p class="eyebrow">Calculadora gratuita</p>
+            <h2 class="h-section" id="s-sim-title">Quanto falta para o <span class="gold">seu objetivo?</span></h2>
+            <p class="lead">Os primeiros R$ 100 mil, o primeiro milhão ou uma renda mensal: escolha o seu objetivo, informe quanto já tem e quanto pode investir por mês, e veja em quanto tempo ele pode ser alcançado. No final, baixe a simulação em PDF.</p>
+            <ul class="sim-cta-goals" aria-label="Exemplos de objetivos">
+              <li>Primeiros R$ 100 mil</li>
+              <li>R$ 1 milhão</li>
+              <li>Renda de R$ 5 mil/mês</li>
+              <li>Ou o valor que você quiser</li>
+            </ul>
           </div>
-          <a class="btn" href="#agendar" data-cta="simulador">Vamos desenhar meu plano com o Tiago <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="sim-cta-action">
+            <a class="btn" href="../calculadora/" data-cta="simular_objetivo">Simular meu objetivo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="micro">Simulação ilustrativa, sem promessa de rentabilidade.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 4b. HISTÓRIAS REAIS ======================================== -->
+    <section class="section bg-off" id="historias" aria-labelledby="s-hist-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Histórias reais</p>
+          <h2 class="h-section" id="s-hist-title">Três pessoas, três pontos de partida. <span class="gold">Uma decisão em comum.</span></h2>
+          <p class="lead">Histórias de clientes do meu acompanhamento, contadas com autorização e sem identificação.</p>
+        </div>
+        <ul class="tales">
+          <li class="tale reveal">
+            <p class="tale-kicker">10 anos de acompanhamento</p>
+            <h3 class="tale-title">O primeiro milhão não veio de um golpe de sorte.</h3>
+            <p>Quando começamos a trabalhar juntos, o objetivo parecia distante. Não houve aposta milagrosa nem atalho: houve metas claras, aportes com regra e uma carteira acompanhada de perto, revisada a cada mudança de vida e de mercado.</p>
+            <p>Mês após mês, o patrimônio foi crescendo. Dez anos depois, ele chegou ao primeiro <strong>R$ 1 milhão investido</strong>.</p>
+            <p class="tale-lesson">Constância e acompanhamento vencem a pressa.</p>
+          </li>
+          <li class="tale reveal">
+            <p class="tale-kicker">Carteira reorganizada</p>
+            <h3 class="tale-title">Ele já investia. Só não sabia para onde estava indo.</h3>
+            <p>A carteira tinha sido montada aos pedaços: um produto indicado aqui, outro ali, sem que nenhum conversasse com os objetivos dele. Parecia diversificada, mas não tinha direção.</p>
+            <p>Reorganizamos tudo com o Método M.A.P.A., dando uma função a cada investimento. A carteira ficou <strong>mais diversificada, mais rentável</strong> — e, pela primeira vez, ele entendia o que tinha e por quê.</p>
+            <p class="tale-lesson">Ter investimentos é diferente de ter uma estratégia.</p>
+          </li>
+          <li class="tale reveal">
+            <p class="tale-kicker">Cerca de R$ 10 mil por mês</p>
+            <h3 class="tale-title">“Juntar R$ 100 mil? Com o meu salário, impossível.”</h3>
+            <p>Era o que ele pensava. Ganhando cerca de R$ 10 mil por mês, achava que patrimônio de verdade era coisa para quem ganhava muito mais — ou para quem vivia cortando o cafezinho e o almoço.</p>
+            <p>Com o método, o dinheiro dele passou a trabalhar. Em 5 meses, o patrimônio cresceu <strong>R$ 100 mil</strong> — e <strong>R$ 89.490,94 vieram só dos rendimentos</strong>. Sem abrir mão do café nem do almoço.</p>
+            <p class="tale-lesson">O problema raramente é o quanto você ganha. É o que você faz com o que já tem.</p>
+          </li>
+        </ul>
+        <p class="stories-note reveal">Relatos reais de clientes, publicados com autorização e sem identificação. Resultados individuais dependem do patrimônio, dos aportes, do prazo e das condições de mercado, e não representam garantia de rentabilidade futura.</p>
+        <div class="cafe-cta reveal" style="margin-top:28px"><a class="btn" href="#agendar" data-cta="historias">Quero escrever a minha história <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
     </section>
 
@@ -468,12 +428,9 @@
             <p>É isso que busco oferecer no meu trabalho.</p>
           </div>
           <ul class="creds" aria-label="Credenciais">
-            <!-- Registro CVM informado pelo Tiago: CONFIRMAR registro ativo e categoria antes da publicação oficial. -->
-            <li><svg aria-hidden="true"><use href="#i-award"/></svg><span><strong>Consultor de valores mobiliários</strong><small>Registro na CVM</small></span></li>
             <li><svg aria-hidden="true"><use href="#i-target"/></svg><span><strong>Método M.A.P.A.</strong><small>Criador do método</small></span></li>
             <li><svg aria-hidden="true"><use href="#i-cap"/></svg><span><strong>MBA em Investimentos</strong><small>na Era Digital</small></span></li>
             <li><svg aria-hidden="true"><use href="#i-book"/></svg><span><strong>Certificação CEA</strong><small>ANBIMA</small></span></li>
-            <!-- "Investidor profissional": só publicar após confirmar o enquadramento regulatório (CVM) e a documentação. -->
           </ul>
           <a class="yt-link" href="https://www.youtube.com/@otiagoinveste" target="_blank" rel="noopener" data-cta="youtube">
             <svg aria-hidden="true"><use href="#i-youtube"/></svg>
@@ -656,6 +613,8 @@
         <p><strong style="color:#fff;font-family:var(--font-head)">O Tiago Investe</strong> · Tiago Lopes · Método M.A.P.A. dos Dividendos · © <span id="ano">2026</span></p>
         <div class="footer-links">
           <a href="https://www.youtube.com/@otiagoinveste" target="_blank" rel="noopener">YouTube</a>
+          <a href="../calculadora/">Calculadora</a>
+          <a href="../">Página inicial</a>
           <a href="../privacidade/">Aviso de Privacidade</a>
           <span>Desenvolvido por <a href="https://www.instagram.com/rp.experts/" target="_blank" rel="noopener noreferrer">@RendaPrevisível</a></span>
         </div>
@@ -671,7 +630,7 @@
     <a class="btn" href="#agendar" data-cta="sticky_mobile" tabindex="-1">Quero agendar meu Café Digital <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="../lp/app.js?v=20261206" defer></script>
-  <script src="../lp/simulador.js?v=20261206" defer></script>
+  <script src="../lp/app.js?v=20261207" defer></script>
+  <script src="../lp/simulador.js?v=20261207" defer></script>
 </body>
 </html>
