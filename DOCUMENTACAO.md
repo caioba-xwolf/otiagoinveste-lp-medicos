@@ -54,6 +54,23 @@ nova-lp/
 
 ---
 
+## Deploy em produção — v8 (04/12/2026)
+
+**Enviado para `public_html`:**
+- `index.html` (página geral, substituída);
+- `medicos/index.html` (substituída);
+- `calculadora/index.html` (pasta nova);
+- em `lp/`: `styles.css`, `app.js`, `simulador.js` (substituídos) e `calculadora.js` (novo).
+
+Todos foram conferidos por hash: os arquivos no ar são idênticos aos locais. No ar, o Pixel está ativo, o modo prévia está desligado e o console não mostra erros.
+
+**Backup:**
+- No servidor: `public_html/_backup-lp-antiga-2026-11-19/medicos-antigo-2026-12-04.html` (página antiga de /medicos) e `index-v7-2026-12-04.html` (home v7 para médicos).
+- Local: `../_backup-producao-2026-12-04/`.
+- Para reverter, basta copiar esses arquivos de volta para `index.html`.
+
+**Envio pelo painel:** arrastar arquivos por script travou o gerenciador. O método que funcionou foi "Enviar → Carregar arquivos" e enviar direto para o campo de arquivo do diálogo; a opção "Substituir" fica marcada até sair do Gerenciador.
+
 ## Deploy em produção — Hostinger (19/11/2026)
 
 A nova LP está publicada em **https://otiagoinveste.com/** (Hostinger → Gerenciador de arquivos → `public_html`).
