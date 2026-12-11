@@ -478,7 +478,7 @@ Página nova em `aula/index.html`. É a página de destino dos Reels "AULA LIBER
 
 **Estrutura (enxuta, a pedido):**
 1. Hero com o selo "Aula liberada para médicos", headline e o player (com capa e botão "Clique para assistir à aula"). Toca com som e retoma de onde a pessoa parou.
-2. Bloco **AGENDE A SUA ANÁLISE** com o botão **AGENDAR CAFÉ DIGITAL**. Fica oculto até a liberação e leva ao formulário de `/medicos/#agendar`, onde o Lead é medido normalmente.
+2. Bloco **AGENDE A SUA ANÁLISE** com o botão **AGENDAR CAFÉ DIGITAL**. Fica oculto até a liberação e abre o WhatsApp do Tiago (`https://wa.link/tsrabj`, o mesmo da página de obrigado) em nova aba. O botão do topo faz o mesmo.
 3. Quem é o Tiago, depois o rodapé.
 
 Sem resumo de capítulos, sem formulário e sem CTA fixo no mobile nesta página.
@@ -489,4 +489,4 @@ Sem resumo de capítulos, sem formulário e sem CTA fixo no mobile nesta página
 - `?cta=1` na URL libera na hora. Serve para remarketing de quem já assistiu e para testes.
 - Para mudar o tempo, altere `DELAY = 600` no script do final da página.
 
-**Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_cta_unlock` e `cta_click` com `cta_id` `vsl_delay` ou `header`. O Lead continua só em `/obrigado/`.
+**Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_cta_unlock`, `cta_click` (`vsl_delay` / `header`) e `whatsapp_click` (`aula_vsl` / `aula_header`), que no Meta vira o evento personalizado `WhatsAppClick`. **Esta página não gera Lead**: a conversa acontece no WhatsApp, fora do Pixel. O Lead continua só em `/obrigado/`.

@@ -132,7 +132,7 @@
           <span class="brand-sub">Método M.A.P.A.</span>
         </span>
       </a>
-      <a class="btn btn-sm vsl-delayed" href="../medicos/#agendar" data-cta="header" hidden>Agendar Café Digital</a>
+      <a class="btn btn-sm vsl-delayed" href="https://wa.link/tsrabj" target="_blank" rel="noopener" data-cta="header" data-wa="aula_header" hidden>Agendar Café Digital</a>
     </div>
   </header>
 
@@ -168,7 +168,7 @@
         <div class="vsl-cta vsl-delayed" id="vsl-cta" hidden>
           <p class="vsl-cta-title">AGENDE A SUA <span class="gold">ANÁLISE</span></p>
           <p class="vsl-cta-text">Vamos olhar juntos os seus investimentos e identificar quais desses padrões estão travando o seu patrimônio. É uma conversa individual e gratuita, diretamente comigo.</p>
-          <a class="btn" href="../medicos/#agendar" data-cta="vsl_delay">AGENDAR CAFÉ DIGITAL <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="https://wa.link/tsrabj" target="_blank" rel="noopener" data-cta="vsl_delay" data-wa="aula_vsl">AGENDAR CAFÉ DIGITAL <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <p class="micro">Gratuito • Individual • Diretamente com Tiago Lopes</p>
         </div>
       </div>
@@ -250,6 +250,13 @@
     var qs = new URLSearchParams(location.search);
     if (qs.get("cta") === "1") unlock("url");
     else if (get(K_OPEN) || watched >= DELAY) unlock("retorno");
+
+    // Clique no WhatsApp (mesmo evento da página de obrigado; não é Lead)
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        track("whatsapp_click", { source: a.getAttribute("data-wa") }, { meta: "WhatsAppClick", metaCustom: true });
+      });
+    });
 
     // Começar: esconde a capa e toca com som
     var started = false;
