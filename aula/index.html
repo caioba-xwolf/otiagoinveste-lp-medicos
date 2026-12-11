@@ -224,12 +224,13 @@
      - O CTA "Agende a sua análise" aparece depois de 10 minutos
        de aula efetivamente assistidos (pular no vídeo não conta).
      - Quem já liberou volta com o CTA visível (localStorage).
-     - ?cta=1 libera na hora (útil para remarketing e testes).
+     - ?cta=1 libera na hora só naquela visita, sem gravar (remarketing e testes).
+     - ?reset=1 zera o progresso salvo neste navegador (para testar o atraso de novo).
      ========================================================= */
   (function () {
     "use strict";
     var DELAY = 600; // segundos de aula assistidos até liberar o CTA
-    var K_WATCH = "aula4p_watch", K_POS = "aula4p_pos", K_OPEN = "aula4p_cta";
+    var K_WATCH = "aula4p_watch", K_POS = "aula4p_pos", K_OPEN = "aula4p_cta_ok";
     var video = document.getElementById("vsl-video");
     var start = document.getElementById("vsl-start");
     var track = function (n, p, o) { if (window.lpTrack) window.lpTrack(n, p, o); };
@@ -242,12 +243,14 @@
       unlocked = true;
       document.documentElement.classList.add("vsl-unlocked");
       document.querySelectorAll(".vsl-delayed").forEach(function (el) { el.hidden = false; });
-      set(K_OPEN, 1);
+      if (reason === "tempo" || reason === "fim") set(K_OPEN, 1);
       if (reason !== "retorno") track("vsl_cta_unlock", { reason: reason, watched_s: Math.round(watched) });
     }
 
-    var watched = get(K_WATCH);
     var qs = new URLSearchParams(location.search);
+    if (qs.get("reset") === "1") { try { ["aula4p_cta", K_OPEN, K_WATCH, K_POS].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+    try { localStorage.removeItem("aula4p_cta"); } catch (e) {} // chave antiga, gravada também pelo ?cta=1
+    var watched = get(K_WATCH);
     if (qs.get("cta") === "1") unlock("url");
     else if (get(K_OPEN) || watched >= DELAY) unlock("retorno");
 

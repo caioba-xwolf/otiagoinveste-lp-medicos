@@ -485,8 +485,9 @@ Sem resumo de capítulos, sem formulário e sem CTA fixo no mobile nesta página
 
 **Atraso de 10 minutos:** o bloco de CTA e o botão do topo aparecem depois de **10 minutos de aula realmente assistidos**.
 - Só conta reprodução contínua. Pular no vídeo não soma tempo; chegar ao fim do vídeo também libera.
-- O tempo fica salvo em `localStorage` (`aula4p_watch`, `aula4p_pos`, `aula4p_cta`). Quem volta à página já encontra o CTA.
-- `?cta=1` na URL libera na hora. Serve para remarketing de quem já assistiu e para testes.
+- O tempo fica salvo em `localStorage` (`aula4p_watch`, `aula4p_pos`, `aula4p_cta_ok`). Quem volta à página já encontra o CTA.
+- `?cta=1` na URL libera na hora, só naquela visita (não grava). Serve para remarketing de quem já assistiu e para testes.
+- `?reset=1` zera o progresso salvo no navegador, para testar o atraso de novo.
 - Para mudar o tempo, altere `DELAY = 600` no script do final da página.
 
 **Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_cta_unlock`, `cta_click` (`vsl_delay` / `header`) e `whatsapp_click` (`aula_vsl` / `aula_header`), que no Meta vira o evento personalizado `WhatsAppClick`. **Esta página não gera Lead**: a conversa acontece no WhatsApp, fora do Pixel. O Lead continua só em `/obrigado/`.
