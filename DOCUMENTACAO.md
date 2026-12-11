@@ -491,3 +491,10 @@ Sem resumo de capítulos, sem formulário e sem CTA fixo no mobile nesta página
 - Para mudar o tempo, altere `DELAY = 600` no script do final da página.
 
 **Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_cta_unlock`, `cta_click` (`vsl_delay` / `header`) e `whatsapp_click` (`aula_vsl` / `aula_header`), que no Meta vira o evento personalizado `WhatsAppClick`. **Esta página não gera Lead**: a conversa acontece no WhatsApp, fora do Pixel. O Lead continua só em `/obrigado/`.
+
+**Deploy em produção (11/12/2026):** em `public_html/aula/` foram enviados `index.html`, `media/capa-aula.webp` e `media/aula-4-padroes.mp4` (90,5 MB; é a versão final, com teto de 760 kb/s para caber no limite de 100 MB do GitHub).
+- Os arquivos no ar foram conferidos por hash e são idênticos aos locais.
+- O servidor responde 206 a pedidos parciais, então dá para pular no vídeo e retomar de onde parou.
+- Testado no ar: a reprodução funciona; o vídeo retomou de 6:40; o CTA e o botão do topo apareceram exatamente aos 10 minutos assistidos; o Pixel está ativo; o botão leva a `wa.link/tsrabj`.
+- Envio: o `index.html` e a capa foram por "Enviar arquivos". O vídeo foi baixado do GitHub Pages dentro do próprio hPanel e injetado no campo de upload, porque o envio pelo navegador automatizado tem limite de 10 MB. O Terminal do hPanel exige ativar SSH, e isso não foi feito.
+
