@@ -476,17 +476,17 @@ Página nova em `aula/index.html`. É a página de destino dos Reels "AULA LIBER
 
 **O vídeo:** `aula/media/aula-4-padroes.mp4` é a aula completa editada (14:01, 1920×1080), recomprimida para web com H.264 CRF 27, áudio AAC 96k e `faststart`, de modo que começa a tocar antes de baixar inteiro. A capa é `aula/media/capa-aula.webp`. Na Hostinger, envie a pasta `aula/` inteira (com `media/`) para `public_html/aula/`.
 
-**Estrutura:**
+**Estrutura (enxuta, a pedido):**
 1. Hero com o selo "Aula liberada para médicos", headline e o player (com capa e botão "Clique para assistir à aula"). Toca com som e retoma de onde a pessoa parou.
-2. Bloco **AGENDE A SUA ANÁLISE** com o botão **AGENDAR CAFÉ DIGITAL**. Fica oculto até a liberação.
-3. Capítulos da aula: são clicáveis e pulam para o trecho.
-4. Formulário (o mesmo da /medicos, `origem: "aula"`). Também fica oculto até a liberação.
-5. Quem é o Tiago, depois o rodapé.
+2. Bloco **AGENDE A SUA ANÁLISE** com o botão **AGENDAR CAFÉ DIGITAL**. Fica oculto até a liberação e leva ao formulário de `/medicos/#agendar`, onde o Lead é medido normalmente.
+3. Quem é o Tiago, depois o rodapé.
 
-**Atraso de 10 minutos:** o CTA, o formulário, o botão do topo e o CTA fixo no mobile aparecem depois de **10 minutos de aula realmente assistidos**.
+Sem resumo de capítulos, sem formulário e sem CTA fixo no mobile nesta página.
+
+**Atraso de 10 minutos:** o bloco de CTA e o botão do topo aparecem depois de **10 minutos de aula realmente assistidos**.
 - Só conta reprodução contínua. Pular no vídeo não soma tempo; chegar ao fim do vídeo também libera.
 - O tempo fica salvo em `localStorage` (`aula4p_watch`, `aula4p_pos`, `aula4p_cta`). Quem volta à página já encontra o CTA.
 - `?cta=1` na URL libera na hora. Serve para remarketing de quem já assistiu e para testes.
 - Para mudar o tempo, altere `DELAY = 600` no script do final da página.
 
-**Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_chapter`, `vsl_cta_unlock` e `cta_click` com `cta_id` `vsl_delay`, `header` ou `sticky_mobile`. O Lead continua só em `/obrigado/`.
+**Eventos (dataLayer/GA4):** `vsl_play`, `vsl_progress` (25/50/75/95%), `vsl_cta_unlock` e `cta_click` com `cta_id` `vsl_delay` ou `header`. O Lead continua só em `/obrigado/`.
